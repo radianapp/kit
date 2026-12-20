@@ -1,0 +1,23 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:{{ project_slug }}/app.dart';
+import 'package:{{ project_slug }}/core/constants/app_strings.dart';
+
+void main() {
+  testWidgets('menampilkan layar awal', (tester) async {
+    await tester.pumpWidget(const ProviderScope(child: App()));
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.welcome), findsOneWidget);
+  });
+
+  testWidgets('rute tak dikenal menampilkan halaman error', (tester) async {
+    await tester.pumpWidget(const ProviderScope(child: App()));
+    await tester.pumpAndSettle();
+    final context = tester.element(find.byType(Scaffold).first);
+    GoRouter.of(context).go('/tidak-ada');
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.notFound), findsOneWidget);
+  });
+}

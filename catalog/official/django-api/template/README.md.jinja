@@ -1,0 +1,23 @@
+# {{ project_name }}
+
+Proyek Django yang dirakit dengan [radian-kit](https://github.com/) (`kit.yaml`, `kit.lock.toml`).
+
+## Mulai
+
+```bash
+uv sync
+cp .env.sample .env   # isi SECRET_KEY dan, bila PostgreSQL, POSTGRES_PASSWORD; manage.py membaca .env otomatis
+uv run python manage.py migrate
+uv run python manage.py runserver
+```
+
+Uji: `uv run pytest`.
+
+## Catatan radian-kit
+
+- `config/kit_apps.py`, `config/kit_urls.py`, `config/kit_middleware.py` dikelola otomatis; jangan disunting manual.
+- Memasang komponen: `radian-kit add <objek>`; memeriksa: `radian-kit verify`.
+- Pemeriksaan hidup tanpa token: `/health/`; versi berlapis token: `/api/v1/health/`.
+- Settings: `development`, `staging`, `production`, `test` (pilih lewat `DJANGO_SETTINGS_MODULE`); bawaan `manage.py`/wsgi/asgi adalah production.
+- Dokumentasi API: `/api/docs/`; skema: `/api/schema/`.
+- Token: buat lewat admin (`Token`) atau `manage.py drf_create_token <user>`.

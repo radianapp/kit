@@ -1,0 +1,12 @@
+import pytest
+
+from app.kit_loader import import_string
+
+
+def test_import_string_resolves_dotted_path():
+    assert import_string("app.routers.health.router").routes
+
+
+def test_import_string_rejects_bare_name():
+    with pytest.raises(ImportError):
+        import_string("health")

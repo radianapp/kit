@@ -1,0 +1,28 @@
+project_name:
+  type: str
+  help: Nama proyek
+  default: Aplikasi Saya
+
+project_slug:
+  type: str
+  when: false
+  default: "{{ project_name | lower | replace(' ', '-') | replace('_', '-') }}"
+
+database:
+  type: str
+  help: Basis data
+  choices:
+    - sqlite
+    - postgresql
+  default: sqlite
+
+use_docker:
+  type: bool
+  help: Sertakan Dockerfile dan docker-compose.yml?
+  default: false
+
+_templates_suffix: .jinja
+_exclude:
+  - copier.yml
+  - .env.example  # digantikan .env.sample (konvensi skill stack-django)
+  - "*.pyc"

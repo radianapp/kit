@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radian Kit — Rakit Fondasi Proyek dari Komponen Teruji</title>
+  <meta name="description" content="Radian Kit (radian-kit) merakit fondasi proyek dari katalog komponen standar secara deterministik dan lokal: pratinjau sebelum mengubah apa pun, kunci versi, verifikasi, dan MCP untuk AI coding agent.">
+  <meta name="theme-color" content="#C2410C">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <style>
+    :root {
+      --bg: #FFFBF7;
+      --surface: #FFFFFF;
+      --surface-alt: #F5F1EC;
+      --border: #E7E0D8;
+      --text: #1C1917;
+      --muted: #57534E;
+      --primary: #C2410C;
+      --primary-hover: #9A3412;
+      --primary-soft: #FFF1E6;
+      --blue: #086AD8;
+      --blue-soft: #EFF6FF;
+      --green: #15803D;
+      --green-soft: #DCFCE7;
+      --code-bg: #1C1917;
+      --code-fg: #F5F5F4;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 251, 247, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--text);
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img { width: 28px; height: 28px; }
+    .nav-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; font-weight: 600; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* Buttons & Badges */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-alt); text-decoration: none; }
+    .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 8px; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--primary-hover); color: #FFFFFF; }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+    }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
+
+    /* Layout */
+    .container { max-width: 1120px; margin: 0 auto; padding: 36px 24px 64px; }
+    .section { margin-top: 64px; scroll-margin-top: 80px; }
+    .section-head { margin-bottom: 20px; }
+    .section-head h2 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; line-height: 1.25; }
+    .muted { color: var(--muted); margin: 0; }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 36px; align-items: center; }
+    .hero h1 { font-size: clamp(30px, 4vw, 44px); line-height: 1.15; letter-spacing: -0.03em; margin: 14px 0 16px; }
+    .hero p { font-size: 17px; color: var(--muted); margin: 0 0 24px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 16px 36px rgba(28, 25, 23, 0.08);
+    }
+    .hero-card svg { display: block; width: 100%; border-radius: 10px; }
+
+    /* Cards & Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .card h3 { margin: 12px 0 8px; font-size: 18px; line-height: 1.3; }
+    .card p { margin: 0; }
+    .problem .pain { color: var(--muted); margin: 0 0 12px; }
+    .problem .fix {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--text);
+      font-size: 14.5px;
+    }
+    .problem .fix strong { color: var(--primary-hover); }
+    .step-anim { background: var(--surface-alt); border-radius: 10px; padding: 10px; overflow: hidden; }
+    .step-anim svg { display: block; width: 100%; }
+
+    /* Ecosystem */
+    .eco { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 14px; align-items: stretch; }
+    .eco .card { display: flex; flex-direction: column; gap: 6px; }
+    .eco .card.is-here { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    .eco .card h3 { margin: 6px 0 2px; }
+    .eco .card ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+    .eco-arrow { display: flex; align-items: center; color: var(--primary); font-size: 26px; font-weight: 700; }
+    .eco-note { margin-top: 14px; font-size: 14.5px; }
+
+    /* Code blocks */
+    .install-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 18px; }
+    .install-item { border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: var(--bg); }
+    .install-item-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+    pre {
+      margin: 0;
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .note { margin-top: 14px; font-size: 14px; }
+
+    /* Info section */
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font: inherit;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
+    .hidden { display: none !important; }
+    .info-list { margin: 12px 0 0; padding-left: 18px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 64px;
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+
+    /* Animations */
+    @keyframes flowDash { to { stroke-dashoffset: -28; } }
+    @keyframes floatSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @keyframes snapIn { 0%, 30% { transform: translate(10px, -10px); opacity: 0.45; } 60%, 100% { transform: translate(0, 0); opacity: 1; } }
+    .anim-flow { animation: flowDash 1.6s linear infinite; }
+    .anim-float-1 { animation: floatSoft 3.4s ease-in-out infinite; }
+    .anim-float-2 { animation: floatSoft 3.4s ease-in-out 0.6s infinite; }
+    .anim-snap { animation: snapIn 2.8s ease-in-out infinite alternate; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-flow, .anim-float-1, .anim-float-2, .anim-snap { animation: none; }
+    }
+
+    @media (max-width: 900px) {
+      .hero, .grid-3, .grid-2, .eco { grid-template-columns: minmax(0, 1fr); }
+      .eco-arrow { justify-content: center; transform: rotate(90deg); }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <img src="./favicon.svg" alt="Radian Kit">
+        <span>Radian Kit</span>
+      </a>
+      <div class="nav-actions">
+        <nav class="nav-links">
+          <a href="#why" data-i18n="nav_why">Kenapa</a>
+          <a href="#how" data-i18n="nav_how">Cara Pakai</a>
+          <a href="#install" data-i18n="nav_install">Instalasi</a>
+          <a href="#features" data-i18n="nav_features">Fitur</a>
+          <a href="#info" data-i18n="nav_info">Tentang &amp; Legal</a>
+        </nav>
+        <button id="btn-lang" class="btn btn-sm" type="button">EN</button>
+        <a href="https://github.com/radianapp/kit" target="_blank" rel="noopener" class="btn btn-primary btn-sm">GitHub</a>
+        <radian-app-launcher current="kit" src="./apps.json"></radian-app-launcher>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="badge" data-i18n="hero_badge">Open Source • Lisensi MIT • 100% Local-First</span>
+        <h1 data-i18n="hero_title">Rakit Fondasi Proyek dari Komponen Teruji, Bukan dari Nol.</h1>
+        <p data-i18n="hero_lead">
+          Setiap proyek baru mengulang pekerjaan yang sama: login, layout, form CRUD, notifikasi, catatan audit,
+          konfigurasi. AI coding agent mempercepatnya, tetapi juga menulis ulang <i>boilerplate</i> dengan gaya yang
+          berbeda di setiap proyek. <strong>Radian Kit</strong> merakit fondasi itu dari katalog komponen standar
+          secara deterministik, dengan pratinjau sebelum mengubah apa pun, kunci versi, dan verifikasi, lalu
+          menyerahkan proyek yang rapi kepada agen AI untuk mengerjakan fitur uniknya.
+        </p>
+        <div class="cta-row">
+          <a href="#install" class="btn btn-primary" data-i18n="cta_install">Mulai Pakai</a>
+          <a href="#why" class="btn" data-i18n="cta_why">Kenapa Radian Kit?</a>
+        </div>
+      </div>
+
+      <div class="hero-card" aria-hidden="true">
+        <svg viewBox="0 0 420 260">
+          <defs>
+            <linearGradient id="kit-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#C2410C"/>
+              <stop offset="100%" stop-color="#FB923C"/>
+            </linearGradient>
+          </defs>
+          <rect width="420" height="260" rx="14" fill="#1C1917"/>
+          <g stroke="#44403C" stroke-width="1" opacity="0.45">
+            <line x1="0" y1="65" x2="420" y2="65"/><line x1="0" y1="130" x2="420" y2="130"/>
+            <line x1="0" y1="195" x2="420" y2="195"/><line x1="140" y1="0" x2="140" y2="260"/>
+            <line x1="280" y1="0" x2="280" y2="260"/>
+          </g>
+          <path class="anim-flow" d="M 130 130 L 157 130 M 263 130 L 290 130" stroke="url(#kit-grad)" stroke-width="3" fill="none" stroke-dasharray="8 6"/>
+          <g class="anim-float-1">
+            <rect x="24" y="74" width="106" height="112" rx="12" fill="#292524" stroke="#44403C"/>
+            <rect x="38" y="90" width="78" height="8" rx="4" fill="#A8A29E" opacity="0.6"/>
+            <rect x="38" y="104" width="62" height="8" rx="4" fill="#A8A29E" opacity="0.4"/>
+            <rect x="38" y="118" width="70" height="8" rx="4" fill="#A8A29E" opacity="0.4"/>
+            <text x="38" y="166" fill="#F5F5F4" font-size="11" font-family="sans-serif" font-weight="600">1. Blueprint</text>
+          </g>
+          <g>
+            <rect x="157" y="54" width="106" height="152" rx="12" fill="#FFFFFF"/>
+            <rect x="174" y="98" width="32" height="32" rx="7" fill="#C2410C"/>
+            <rect x="212" y="98" width="32" height="32" rx="7" fill="#EA580C"/>
+            <rect x="174" y="62" width="32" height="32" rx="7" fill="#FB923C"/>
+            <rect class="anim-snap" x="212" y="62" width="32" height="32" rx="7" fill="#FDBA74"/>
+            <rect x="171" y="140" width="78" height="14" rx="7" fill="#DCFCE7"/>
+            <text x="180" y="151" fill="#15803D" font-size="9.5" font-family="sans-serif" font-weight="700">verify ✓ 6/6</text>
+            <text x="171" y="186" fill="#1C1917" font-size="11" font-family="sans-serif" font-weight="700">2. Radian Kit</text>
+          </g>
+          <g class="anim-float-2">
+            <rect x="290" y="74" width="106" height="112" rx="12" fill="#292524" stroke="#44403C"/>
+            <text x="302" y="98" fill="#FDBA74" font-size="9" font-family="monospace">$ agent</text>
+            <text x="302" y="114" fill="#D6D3D1" font-size="9" font-family="monospace">plan_project</text>
+            <text x="302" y="128" fill="#D6D3D1" font-size="9" font-family="monospace">apply_project</text>
+            <text x="302" y="142" fill="#86EFAC" font-size="9" font-family="monospace">✓ fitur unik</text>
+            <text x="302" y="166" fill="#F5F5F4" font-size="11" font-family="sans-serif" font-weight="600">3. AI Agent</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Why / Problems -->
+    <section id="why" class="section">
+      <div class="section-head">
+        <h2 data-i18n="why_title">Masalah yang Diselesaikan</h2>
+        <p class="muted" data-i18n="why_sub">Radian Kit lahir dari pola yang terus berulang saat memulai proyek baru, apalagi bersama AI coding agent.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card problem">
+          <h3 data-i18n="p1_t">Boilerplate yang sama ditulis ulang</h3>
+          <p class="pain" data-i18n="p1_d">Login, layout dasar, modal CRUD, toast, audit log, dan konfigurasi selalu dibangun lagi dari nol di setiap proyek.</p>
+          <p class="fix" data-i18n="p1_f"><strong>Solusi:</strong> pilih preset atau komponen dari katalog, lalu <code>kit init . --preset django</code>. Fondasi siap dalam hitungan menit.</p>
+        </article>
+        <article class="card problem">
+          <h3 data-i18n="p2_t">AI agent menciptakan ulang komponen standar</h3>
+          <p class="pain" data-i18n="p2_d">Tanpa acuan, agen menulis modal, form, dan pola keamanan dengan gaya berbeda di setiap layar. Hasilnya sulit ditinjau dan tidak konsisten.</p>
+          <p class="fix" data-i18n="p2_f"><strong>Solusi:</strong> server MCP lokal memberi agen katalog yang sama. Agen <i>mencari, merencanakan, lalu memasang</i> komponen resmi, dan hanya menulis kode untuk fitur unik.</p>
+        </article>
+        <article class="card problem">
+          <h3 data-i18n="p3_t">Salin-tempel dari proyek lama</h3>
+          <p class="pain" data-i18n="p3_d">Kode disalin dari proyek sebelumnya tanpa tahu versinya, apa saja yang ikut terbawa, dan apa yang sudah diubah sejak itu.</p>
+          <p class="fix" data-i18n="p3_f"><strong>Solusi:</strong> setiap komponen tercatat di <code>kit.lock.toml</code> lengkap dengan versi dan sidik jari SHA-256. <code>kit verify</code> memberi tahu berkas mana yang utuh dan mana yang sudah diubah.</p>
+        </article>
+        <article class="card problem">
+          <h3 data-i18n="p4_t">Takut perubahan menimpa kode sendiri</h3>
+          <p class="pain" data-i18n="p4_d">Generator biasa langsung menulis berkas. Satu langkah yang salah bisa menimpa pekerjaan berhari-hari.</p>
+          <p class="fix" data-i18n="p4_f"><strong>Solusi:</strong> setiap perubahan dimulai dengan pratinjau (<code>--dry-run</code>) dan <code>plan_id</code>. Berkas Anda tidak pernah ditimpa, dan bila penerapan gagal, perubahan dibatalkan otomatis.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Ecosystem -->
+    <section id="ecosystem" class="section">
+      <div class="section-head">
+        <h2 data-i18n="eco_title">Posisi di Ekosistem Radian</h2>
+        <p class="muted" data-i18n="eco_sub">Setiap alat punya satu peran. Radian Kit berada di tengah: mengubah rancangan menjadi fondasi kode yang siap dikerjakan agen.</p>
+      </div>
+      <div class="eco">
+        <div class="card">
+          <span class="badge badge-blue" data-i18n="eco1_b">Tahap 1</span>
+          <h3 data-i18n="eco1_t">Blueprint &amp; Desain</h3>
+          <p class="muted" data-i18n="eco1_d">Visi, PRD, keputusan arsitektur, wireframe, dan token desain di <code>DESIGN.md</code>, misalnya dengan <a href="https://design.radian.web.id" target="_blank" rel="noopener">Radian Design</a>.</p>
+        </div>
+        <div class="eco-arrow" aria-hidden="true">→</div>
+        <div class="card is-here">
+          <span class="badge" data-i18n="eco2_b">Tahap 2 • Radian Kit</span>
+          <h3 data-i18n="eco2_t">Rakit Fondasi &amp; Komponen</h3>
+          <ul>
+            <li data-i18n="eco2_l1">Template proyek + komponen dari katalog</li>
+            <li data-i18n="eco2_l2">Kunci versi, verifikasi, dan registry terisolasi</li>
+            <li data-i18n="eco2_l3">Sinkron <code>DESIGN.md</code> &amp; <code>AGENTS.md</code></li>
+            <li data-i18n="eco2_l4">MCP lokal untuk AI coding agent</li>
+          </ul>
+        </div>
+        <div class="eco-arrow" aria-hidden="true">→</div>
+        <div class="card">
+          <span class="badge badge-green" data-i18n="eco3_b">Tahap 3</span>
+          <h3 data-i18n="eco3_t">Agen AI &amp; Tiket Fitur</h3>
+          <p class="muted" data-i18n="eco3_d">AI coding agent mengerjakan fitur bisnis unik per tiket, dengan kebiasaan kerja dari <a href="https://skill.radian.web.id" target="_blank" rel="noopener">Radian Skill</a> dan orkestrasi tiket RAKIT.</p>
+        </div>
+      </div>
+      <p class="muted eco-note" data-i18n="eco_note">Batasnya tegas: Radian Kit merakit struktur dan komponen kode, bukan mengelola tiket atau agen.</p>
+    </section>
+
+    <!-- How to Use -->
+    <section id="how" class="section">
+      <div class="section-head">
+        <h2 data-i18n="how_title">Cara Pakai (3 Langkah)</h2>
+        <p class="muted" data-i18n="how_sub">Lewat CLI <code>kit</code>, Visual Board di browser, atau langsung oleh agen AI lewat MCP. Ketiganya memakai mesin yang sama.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="step-anim">
+            <svg viewBox="0 0 220 80" aria-hidden="true">
+              <rect x="20" y="16" width="48" height="48" rx="10" fill="#FFFFFF" stroke="#E7E0D8"/>
+              <rect x="30" y="26" width="12" height="12" rx="3" fill="#C2410C"/>
+              <rect x="46" y="26" width="12" height="12" rx="3" fill="#FB923C"/>
+              <rect x="30" y="42" width="12" height="12" rx="3" fill="#EA580C"/>
+              <rect x="46" y="42" width="12" height="12" rx="3" fill="#FDBA74"/>
+              <path class="anim-flow" d="M 76 40 L 112 40" stroke="#C2410C" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <rect x="120" y="22" width="80" height="36" rx="8" fill="#1C1917"/>
+              <text x="130" y="44" fill="#FDBA74" font-size="10" font-family="monospace">--preset</text>
+            </svg>
+          </div>
+          <h3 data-i18n="step1_t">1. Pilih preset atau komponen</h3>
+          <p class="muted" data-i18n="step1_d">Jelajahi katalog di Visual Board, atau pakai preset seperti <code>django</code> (template + login, CRUD, toast, audit).</p>
+        </article>
+        <article class="card">
+          <div class="step-anim">
+            <svg viewBox="0 0 220 80" aria-hidden="true">
+              <rect x="20" y="12" width="180" height="56" rx="8" fill="#FFFFFF" stroke="#E7E0D8"/>
+              <rect class="anim-float-1" x="32" y="22" width="96" height="9" rx="4.5" fill="#1C1917"/>
+              <rect x="32" y="37" width="70" height="8" rx="4" fill="#D6D3D1"/>
+              <rect x="32" y="50" width="84" height="8" rx="4" fill="#D6D3D1"/>
+              <rect x="140" y="26" width="48" height="26" rx="13" fill="#FFF1E6"/>
+              <text x="150" y="43" fill="#9A3412" font-size="10" font-weight="700" font-family="sans-serif">dry-run</text>
+            </svg>
+          </div>
+          <h3 data-i18n="step2_t">2. Lihat rencananya dulu</h3>
+          <p class="muted" data-i18n="step2_d">Pratinjau menampilkan berkas yang dibuat, paket yang ditambah, dan berkas Anda yang dipertahankan. Belum ada yang berubah.</p>
+        </article>
+        <article class="card">
+          <div class="step-anim">
+            <svg viewBox="0 0 220 80" aria-hidden="true">
+              <rect x="24" y="18" width="76" height="44" rx="6" fill="#1C1917"/>
+              <text x="34" y="44" fill="#FDBA74" font-size="10" font-family="monospace">kit.lock</text>
+              <path class="anim-flow" d="M 106 40 L 138 40" stroke="#C2410C" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <rect x="144" y="18" width="56" height="44" rx="6" fill="#DCFCE7"/>
+              <text x="154" y="44" fill="#15803D" font-size="10" font-weight="700" font-family="sans-serif">verify ✓</text>
+            </svg>
+          </div>
+          <h3 data-i18n="step3_t">3. Terapkan &amp; verifikasi</h3>
+          <p class="muted" data-i18n="step3_d">Terapkan dengan <code>-y</code>, lalu <code>kit verify</code> memastikan semua komponen utuh. Setelah itu agen AI melanjutkan dengan fitur unik Anda.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Installation -->
+    <section id="install" class="section">
+      <div class="card">
+        <div class="section-head">
+          <h2 data-i18n="inst_title">Instalasi Langkah demi Langkah</h2>
+          <p class="muted" data-i18n="inst_sub">Belum pernah memakai Python atau <code>uv</code>? Ikuti 4 langkah ini di komputer Anda.</p>
+        </div>
+        <div class="install-list">
+          <div class="install-item">
+            <div class="install-item-head">
+              <strong data-i18n="inst_s1">Langkah 1: Pasang <code>uv</code> (pengelola alat Python, cukup sekali)</strong>
+              <button class="btn btn-sm copy-btn" type="button" data-copy="powershell -ExecutionPolicy ByPass -c &quot;irm https://astral.sh/uv/install.ps1 | iex&quot;">Copy (Win)</button>
+            </div>
+            <pre># Windows PowerShell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+# macOS / Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh</pre>
+          </div>
+          <div class="install-item">
+            <div class="install-item-head">
+              <strong data-i18n="inst_s2">Langkah 2: Clone repositori &amp; pasang perintah <code>kit</code></strong>
+              <button class="btn btn-sm copy-btn" type="button" data-copy="git clone https://github.com/radianapp/kit.git&#10;cd kit&#10;uv tool install .">Copy</button>
+            </div>
+            <pre>git clone https://github.com/radianapp/kit.git
+cd kit
+uv tool install .</pre>
+          </div>
+          <div class="install-item">
+            <div class="install-item-head">
+              <strong data-i18n="inst_s3">Langkah 3: Daftarkan katalog resmi (sekali, dari folder repo)</strong>
+              <button class="btn btn-sm copy-btn" type="button" data-copy="kit workspace add catalog/official -n official --trust official">Copy</button>
+            </div>
+            <pre>kit workspace add catalog/official -n official --trust official</pre>
+          </div>
+          <div class="install-item">
+            <div class="install-item-head">
+              <strong data-i18n="inst_s4">Langkah 4: Buat proyek pertama, atau buka Visual Board</strong>
+              <button class="btn btn-sm copy-btn" type="button" data-copy="kit init my-app --preset django --dry-run">Copy</button>
+            </div>
+            <pre>kit init my-app --preset django --dry-run   # pratinjau
+kit init my-app --preset django -y          # terapkan
+kit ui                                      # Visual Board di browser</pre>
+          </div>
+        </div>
+        <p class="muted note" data-i18n="inst_note">Perintah <code>kit</code> sama dengan <code>radian-kit</code>. Stack pertama yang didukung adalah Django; adapter lain menyusul.</p>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="section-head">
+        <h2 data-i18n="feat_title">Fitur Utama</h2>
+        <p class="muted" data-i18n="feat_sub">Deterministik di inti, ramah manusia di permukaan, dan aman untuk dipakai bersama agen AI.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3 data-i18n="f1_t">Katalog Multi-Workspace</h3>
+          <p class="muted" data-i18n="f1_d">Gabungkan objek <code>@official</code>, <code>@local</code> milik Anda, dan <code>@community</code>. Objek komunitas yang menjalankan hook butuh persetujuan eksplisit.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f2_t">Pratinjau &amp; plan_id</h3>
+          <p class="muted" data-i18n="f2_d">Setiap perubahan direncanakan dulu. Rencana yang kedaluwarsa atau diubah otomatis ditolak.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f3_t">Lockfile &amp; Verifikasi</h3>
+          <p class="muted" data-i18n="f3_d"><code>kit.lock.toml</code> mencatat versi dan SHA-256 setiap berkas. <code>kit verify</code> melaporkan kesehatan proyek dalam bahasa manusia.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f4_t">Visual Board Lokal</h3>
+          <p class="muted" data-i18n="f4_d">Jelajahi katalog, lihat dan sunting kode objek, rakit komponen dengan seret-lepas, semuanya di <code>127.0.0.1</code>.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f5_t">MCP untuk AI Coding Agent</h3>
+          <p class="muted" data-i18n="f5_d">Enam alat (cari, info, rencana, terapkan, verifikasi, DESIGN.md) untuk Claude Code, Cursor, Antigravity, dan klien MCP lain. Tanpa akses shell bebas.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f6_t">DESIGN.md, AGENTS.md &amp; AI Opsional</h3>
+          <p class="muted" data-i18n="f6_d">Token desain dan aturan agen ikut tersinkron. AI untuk menjelaskan objek bersifat opsional (Ollama lokal atau API pribadi) dan selalu meminta persetujuan Anda.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Privacy / Terms -->
+    <section id="info" class="section">
+      <div class="card">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" type="button" data-tab="about" data-i18n="tab_about">Tentang &amp; Kontak</button>
+          <button class="tab-btn" type="button" data-tab="privacy" data-i18n="tab_privacy">Kebijakan Privasi</button>
+          <button class="tab-btn" type="button" data-tab="terms" data-i18n="tab_terms">Ketentuan Penggunaan</button>
+        </div>
+
+        <div id="tab-about">
+          <span class="badge">Open Source • MIT License</span>
+          <h3 data-i18n="about_h">Cerita di Balik Radian Kit</h3>
+          <p class="muted" data-i18n="about_p">
+            Radian Kit lahir dari pengalaman memulai proyek demi proyek dengan fondasi yang sama, dan melihat agen AI
+            menulis ulang fondasi itu dengan cara berbeda setiap kali. Alih-alih meminta AI mengulang boilerplate, kami
+            mengemas bagian yang sudah teruji menjadi komponen dengan aturan yang jelas. Komponen itu dirakit secara
+            deterministik dan bisa diperiksa, sehingga waktu developer dan agen dipakai untuk hal yang benar-benar unik.
+          </p>
+          <ul class="info-list">
+            <li><strong>Homepage:</strong> <a href="https://kit.radian.web.id">https://kit.radian.web.id</a></li>
+            <li><strong>Repository:</strong> <a href="https://github.com/radianapp/kit" target="_blank" rel="noopener">https://github.com/radianapp/kit</a></li>
+            <li><strong data-i18n="about_issues">Issues &amp; Kontak:</strong> <a href="https://github.com/radianapp/kit/issues" target="_blank" rel="noopener">https://github.com/radianapp/kit/issues</a></li>
+          </ul>
+        </div>
+
+        <div id="tab-privacy" class="hidden">
+          <span class="badge badge-green">100% Local-First</span>
+          <h3 data-i18n="priv_h">Tanpa Telemetri &amp; Tanpa Cloud Wajib</h3>
+          <p class="muted" data-i18n="priv_p">
+            Radian Kit tidak mengumpulkan analitik, tidak memerlukan akun, dan tidak mengirim kode proyek Anda ke server
+            Radian. Katalog, daftar proyek, dan catatan audit tersimpan di <code>state.db</code> di komputer Anda.
+            Visual Board dan server MCP hanya berjalan di mesin lokal. Fitur AI bersifat opsional: API Key disimpan
+            terenkripsi di komputer Anda, dan data hanya dikirim ke penyedia yang Anda pilih setelah Anda melihat
+            pratinjau dan menyetujuinya.
+          </p>
+        </div>
+
+        <div id="tab-terms" class="hidden">
+          <span class="badge">MIT License</span>
+          <h3 data-i18n="terms_h">Lisensi Terbuka</h3>
+          <p class="muted" data-i18n="terms_p">
+            Perangkat lunak ini dirilis di bawah lisensi MIT. Anda bebas memakai, mengubah, dan mendistribusikannya
+            untuk proyek pribadi maupun komersial. Objek katalog dari pihak ketiga (komunitas) mengikuti lisensi
+            masing-masing yang tercantum di manifest objek tersebut.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>Radian Kit</strong> • MIT License • <a href="https://kit.radian.web.id">kit.radian.web.id</a>
+      </div>
+      <div class="footer-links">
+        <a href="#why" data-i18n="nav_why">Kenapa</a>
+        <a href="#how" data-i18n="nav_how">Cara Pakai</a>
+        <a href="#install" data-i18n="nav_install">Instalasi</a>
+        <a href="https://github.com/radianapp/kit" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const I18N = {
+      en: {
+        nav_why: "Why",
+        nav_how: "How It Works",
+        nav_install: "Install",
+        nav_features: "Features",
+        nav_info: "About & Legal",
+        hero_badge: "Open Source • MIT License • 100% Local-First",
+        hero_title: "Assemble Your Project Foundation from Proven Components, Not from Scratch.",
+        hero_lead: "Every new project repeats the same work: login, layouts, CRUD forms, notifications, audit logs, configuration. AI coding agents speed this up, yet they also rewrite the <i>boilerplate</i> in a different style for every project. <strong>Radian Kit</strong> assembles that foundation from a catalog of standard components, deterministically: preview before anything changes, locked versions, and verification. Then it hands a clean project to your AI agent to build the features that are truly unique.",
+        cta_install: "Get Started",
+        cta_why: "Why Radian Kit?",
+        why_title: "Problems It Solves",
+        why_sub: "Radian Kit grew out of patterns that kept repeating when starting new projects, especially with AI coding agents.",
+        p1_t: "The same boilerplate, rewritten again",
+        p1_d: "Login, base layouts, CRUD modals, toasts, audit logs, and configuration get rebuilt from zero in every project.",
+        p1_f: "<strong>Fix:</strong> pick a preset or components from the catalog, then <code>kit init . --preset django</code>. Your foundation is ready in minutes.",
+        p2_t: "AI agents reinvent standard components",
+        p2_d: "Without a reference, agents write modals, forms, and security patterns in a different style on every screen. The result is hard to review and inconsistent.",
+        p2_f: "<strong>Fix:</strong> a local MCP server gives agents the same catalog. Agents <i>search, plan, then install</i> official components, and only write code for the unique features.",
+        p3_t: "Copy-pasting from old projects",
+        p3_d: "Code gets copied from a previous project without knowing its version, what came along with it, or what has changed since.",
+        p3_f: "<strong>Fix:</strong> every component is recorded in <code>kit.lock.toml</code> with its version and SHA-256 fingerprints. <code>kit verify</code> tells you which files are intact and which were modified.",
+        p4_t: "Fear of overwriting your own code",
+        p4_d: "Typical generators write files straight away. One wrong step can overwrite days of work.",
+        p4_f: "<strong>Fix:</strong> every change starts with a preview (<code>--dry-run</code>) and a <code>plan_id</code>. Your files are never overwritten, and a failed apply is rolled back automatically.",
+        eco_title: "Its Place in the Radian Ecosystem",
+        eco_sub: "Each tool has one job. Radian Kit sits in the middle, turning a design into a code foundation that agents can build on.",
+        eco1_b: "Stage 1",
+        eco1_t: "Blueprint & Design",
+        eco1_d: "Vision, PRD, architecture decisions, wireframes, and design tokens in <code>DESIGN.md</code>, for example with <a href=\"https://design.radian.web.id\" target=\"_blank\" rel=\"noopener\">Radian Design</a>.",
+        eco2_b: "Stage 2 • Radian Kit",
+        eco2_t: "Assemble Foundation & Components",
+        eco2_l1: "Project template + components from the catalog",
+        eco2_l2: "Locked versions, verification, and isolated registries",
+        eco2_l3: "Synced <code>DESIGN.md</code> & <code>AGENTS.md</code>",
+        eco2_l4: "Local MCP for AI coding agents",
+        eco3_b: "Stage 3",
+        eco3_t: "AI Agents & Feature Tickets",
+        eco3_d: "AI coding agents build the unique business features ticket by ticket, with working habits from <a href=\"https://skill.radian.web.id\" target=\"_blank\" rel=\"noopener\">Radian Skill</a> and RAKIT ticket orchestration.",
+        eco_note: "The boundary is clear: Radian Kit assembles code structure and components; it does not manage tickets or agents.",
+        how_title: "How It Works (3 Steps)",
+        how_sub: "Use the <code>kit</code> CLI, the Visual Board in your browser, or let an AI agent drive it over MCP. All three share the same engine.",
+        step1_t: "1. Pick a preset or components",
+        step1_d: "Browse the catalog in the Visual Board, or use a preset such as <code>django</code> (template + login, CRUD, toast, audit).",
+        step2_t: "2. Review the plan first",
+        step2_d: "The preview lists files to create, packages to add, and your files that will be kept. Nothing has changed yet.",
+        step3_t: "3. Apply & verify",
+        step3_d: "Apply with <code>-y</code>, then <code>kit verify</code> confirms every component is intact. From there, your AI agent continues with your unique features.",
+        inst_title: "Step-by-Step Installation",
+        inst_sub: "New to Python or <code>uv</code>? Follow these 4 steps on your computer.",
+        inst_s1: "Step 1: Install <code>uv</code> (Python tool manager, one-time)",
+        inst_s2: "Step 2: Clone the repository & install the <code>kit</code> command",
+        inst_s3: "Step 3: Register the official catalog (once, from the repo folder)",
+        inst_s4: "Step 4: Create your first project, or open the Visual Board",
+        inst_note: "<code>kit</code> is the same command as <code>radian-kit</code>. Django is the first supported stack; more adapters will follow.",
+        feat_title: "Key Features",
+        feat_sub: "Deterministic at the core, human-friendly on the surface, and safe to use with AI agents.",
+        f1_t: "Multi-Workspace Catalog",
+        f1_d: "Combine <code>@official</code>, your own <code>@local</code>, and <code>@community</code> objects. Community objects that run hooks need explicit approval.",
+        f2_t: "Preview & plan_id",
+        f2_d: "Every change is planned first. Stale or tampered plans are rejected automatically.",
+        f3_t: "Lockfile & Verification",
+        f3_d: "<code>kit.lock.toml</code> records the version and SHA-256 of every file. <code>kit verify</code> reports project health in plain language.",
+        f4_t: "Local Visual Board",
+        f4_d: "Browse the catalog, view and edit object code, and assemble components with drag and drop, all on <code>127.0.0.1</code>.",
+        f5_t: "MCP for AI Coding Agents",
+        f5_d: "Six tools (search, info, plan, apply, verify, DESIGN.md) for Claude Code, Cursor, Antigravity, and other MCP clients. No free shell access.",
+        f6_t: "DESIGN.md, AGENTS.md & Optional AI",
+        f6_d: "Design tokens and agent rules stay in sync. AI that explains objects is optional (local Ollama or your own API) and always asks for your consent.",
+        tab_about: "About & Contact",
+        tab_privacy: "Privacy Policy",
+        tab_terms: "Terms of Use",
+        about_h: "The Story Behind Radian Kit",
+        about_p: "Radian Kit came from starting project after project on the same foundation, and watching AI agents rewrite that foundation differently every time. Instead of asking AI to repeat boilerplate, we packaged the proven parts as components with clear rules. They are assembled deterministically and can be inspected, so developer and agent time goes to what is truly unique.",
+        about_issues: "Issues & Contact:",
+        priv_h: "Zero Telemetry & No Mandatory Cloud",
+        priv_p: "Radian Kit collects no analytics, requires no account, and never sends your project code to a Radian server. The catalog, project list, and audit log live in <code>state.db</code> on your computer. The Visual Board and MCP server run only on your machine. AI features are optional: API keys are stored encrypted on your computer, and data is sent only to the provider you choose after you review a preview and approve it.",
+        terms_h: "Open Source License",
+        terms_p: "This software is released under the MIT License. You are free to use, modify, and distribute it for personal or commercial projects. Third-party (community) catalog objects follow their own licenses, as stated in each object's manifest."
+      }
+    };
+
+    // Teks Indonesia diambil dari HTML (sumber tunggal), sehingga hanya terjemahan EN yang ditulis di sini.
+    I18N.id = {};
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (!(key in I18N.id)) I18N.id[key] = el.innerHTML;
+    });
+
+    let lang = "id";
+    try { lang = localStorage.getItem("radian_site_lang") || "id"; } catch (_) {}
+    const applyLang = () => {
+      document.documentElement.lang = lang;
+      document.getElementById("btn-lang").textContent = lang === "id" ? "EN" : "ID";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[lang][key]) el.innerHTML = I18N[lang][key];
+      });
+    };
+    document.getElementById("btn-lang").addEventListener("click", () => {
+      lang = lang === "id" ? "en" : "id";
+      try { localStorage.setItem("radian_site_lang", lang); } catch (_) {}
+      applyLang();
+    });
+    applyLang();
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.getAttribute("data-tab");
+        ["about", "privacy", "terms"].forEach((id) => {
+          document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== target);
+        });
+      });
+    });
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const old = btn.textContent;
+        try {
+          await navigator.clipboard.writeText(btn.getAttribute("data-copy"));
+          btn.textContent = "Copied ✓";
+        } catch (_) {
+          btn.textContent = "Gagal / Failed";
+        }
+        setTimeout(() => (btn.textContent = old), 1600);
+      });
+    });
+  </script>
+  <script src="./launcher.js" defer></script>
+</body>
+</html>

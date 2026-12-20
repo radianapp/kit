@@ -1,0 +1,31 @@
+schema_version: '1.1'
+namespace: official
+slug: fastapi-request-id
+version: 1.0.0
+type: package
+meta:
+  title: Request ID (FastAPI)
+  summary: Middleware ASGI yang memberi setiap respons header X-Request-ID untuk pelacakan log.
+  category: Fitur Inti Backend
+  author: Rahadian Hadi
+  license: MIT
+  tags:
+  - fastapi
+  - middleware
+  - observability
+compatibility:
+  stack: fastapi
+  runtime:
+    python: '>=3.12'
+    fastapi: '>=0.115,<1.0'
+install:
+  copy_files:
+  - src: files/app/kit/request_id.py
+    dest: app/kit/request_id.py
+  wiring:
+    middlewares:
+    - app.kit.request_id.RequestIdMiddleware
+  hooks_policy: forbidden
+usage:
+  quick_start: Terpasang otomatis lewat registry; setiap respons memuat `X-Request-ID` (diteruskan dari klien bila valid).
+  ai_hint: ID permintaan ada di scope['state']['request_id'] dan header X-Request-ID; jangan membuat middleware ID sendiri.

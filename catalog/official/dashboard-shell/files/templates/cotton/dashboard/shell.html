@@ -1,0 +1,9 @@
+{# Kerangka dashboard: slot sidebar, navbar, content, right_panel. #}
+<div class="dash" style="display:grid;grid-template-columns:[[ sidebar_width ]] 1fr[[ right_columns ]];min-height:100vh">
+  <aside class="card" style="border-radius:0">{{ sidebar }}</aside>
+  <div>
+    <header class="card" style="border-radius:0">{{ navbar }}</header>
+    <main class="container">{{ slot }}</main>
+  </div>
+  {% if right_panel %}<c-dashboard.right-panel>{{ right_panel }}</c-dashboard.right-panel>{% endif %}
+</div>

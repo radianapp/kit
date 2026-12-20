@@ -1,0 +1,28 @@
+{% if use_docker %}services:
+  web:
+    build: .
+    env_file: .env
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      # Menimpa DJANGO_SETTINGS_MODULE dari .env (yang untuk development di laptop).
+      DJANGO_SETTINGS_MODULE: config.settings.production
+{% if database == "postgresql" %}      # Di dalam jaringan Compose database bernama "db" (bukan 127.0.0.1) dan selalu di port 5432.
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+    depends_on:
+      - db
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: {{ project_slug }}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?isi POSTGRES_PASSWORD di .env}
+    ports:
+      # Hanya untuk pengembangan: `runserver` di laptop terhubung ke 127.0.0.1:${POSTGRES_PORT}.
+      # Bila port 5432 sudah dipakai PostgreSQL lokal, isi POSTGRES_PORT (mis. 5433) di .env.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
+{% endif %}{% endif %}

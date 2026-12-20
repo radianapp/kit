@@ -1,0 +1,21 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:{{ project_slug }}/core/constants/app_strings.dart';
+import 'package:{{ project_slug }}/features/home/presentation/screens/home_screen.dart';
+import 'package:{{ project_slug }}/kit/kit_routes.dart';
+
+/// Konfigurasi routing. Rute komponen radian-kit datang dari [kitRoutes].
+final appRouter = GoRouter(
+  initialLocation: '/',
+  routes: <RouteBase>[
+    GoRoute(
+      path: '/',
+      name: 'home',
+      builder: (context, state) => const HomeScreen(),
+    ),
+    ...kitRoutes,
+  ],
+  errorBuilder: (context, state) => const Scaffold(
+    body: Center(child: Text(AppStrings.notFound)),
+  ),
+);

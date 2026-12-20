@@ -1,0 +1,52 @@
+"""Settings per environment tidak boleh rusak diam-diam (staging tidak boleh lebih longgar dari production)."""
+import importlib
+import sys
+
+import pytest
+from django.core.exceptions import ImproperlyConfigured
+
+NAMES = ("base", "development", "staging", "production")
+
+
+@pytest.fixture
+def load(monkeypatch):
+    monkeypatch.setenv("SECRET_KEY", "rahasia-uji")
+    monkeypatch.setenv("ALLOWED_HOSTS", "contoh.test")
+
+    def _load(name):
+        for n in NAMES:
+            sys.modules.pop(f"config.settings.{n}", None)
+        return importlib.import_module(f"config.settings.{name}")
+
+    return _load
+
+
+def test_environment_labels(load):
+    for name in ("development", "staging", "production"):
+        assert name == load(name).ENVIRONMENT
+
+
+def test_staging_mirrors_production_hardening(load):
+    prod = load("production")
+    prod_hsts_https = (prod.DEBUG, prod.SESSION_COOKIE_SECURE, prod.CSRF_COOKIE_SECURE, prod.SECURE_SSL_REDIRECT)
+    staging = load("staging")
+    assert (
+        prod_hsts_https
+    ) == (staging.DEBUG, staging.SESSION_COOKIE_SECURE, staging.CSRF_COOKIE_SECURE, staging.SECURE_SSL_REDIRECT)
+    assert staging.DEBUG is False
+
+
+def test_production_requires_secret_key_and_hosts(load, monkeypatch):
+    monkeypatch.setenv("SECRET_KEY", "")
+    with pytest.raises(ImproperlyConfigured, match="SECRET_KEY"):
+        load("production")
+    monkeypatch.setenv("SECRET_KEY", "rahasia-uji")
+    monkeypatch.setenv("ALLOWED_HOSTS", "")
+    with pytest.raises(ImproperlyConfigured, match="ALLOWED_HOSTS"):
+        load("production")
+
+
+def test_development_is_debug_with_fallback_secret(load, monkeypatch):
+    monkeypatch.setenv("SECRET_KEY", "")
+    dev = load("development")
+    assert dev.DEBUG is True and dev.SECRET_KEY

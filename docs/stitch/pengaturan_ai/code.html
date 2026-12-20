@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengaturan &amp; AI — radian-kit</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-ice': '#F8FAFE',
+        'pure-white': '#FFFFFF',
+        'cool-border': '#E2E8F0',
+        'navy-ink': '#00092C',
+        'muted-ink': '#414753',
+        'subtle-ink': '#595E6B',
+        'surface-subtle': '#EFF1F5',
+        'dasa-blue': '#086AD8',
+        'on-dasa-blue': '#FFFFFF',
+        'dasa-blue-container': '#EDF0FF',
+        'on-dasa-blue-container': '#001A40',
+        'dasa-orange': '#C94300',
+        'on-dasa-orange': '#FFFFFF',
+        'emerald': '#10B981',
+        'emerald-container': '#ECFDF5',
+        'on-emerald-container': '#065F46',
+        'amber-container': '#FEF3C7',
+        'on-amber-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'dark-canvas': '#05081C',
+        'dark-surface': '#0E1530',
+        'dark-surface-subtle': '#161F42',
+        'dark-border': '#1E293B',
+        'dark-ink': '#F1F5F9',
+        'dark-muted-ink': '#CBD5E1',
+        'dark-subtle-ink': '#94A3B8',
+        'dark-blue-container': '#10284E',
+        'on-dark-blue-container': '#93C5FD',
+        'dark-emerald-container': '#064E3B',
+        'on-dark-emerald-container': '#6EE7B7',
+        'dark-amber-container': '#451A03',
+        'on-dark-amber-container': '#FCD34D',
+        'dark-error-container': '#450A0A',
+        'on-dark-error': '#FCA5A5',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-soft-ice text-navy-ink font-body antialiased selection:bg-dasa-blue-container selection:text-on-dasa-blue-container">
+
+  <div class="min-h-[1024px] flex bg-soft-ice" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Slim Left Navigation Rail (200px) -->
+    <aside class="w-[200px] shrink-0 bg-pure-white border-r border-cool-border flex flex-col justify-between py-5 px-3 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-2.5 px-2">
+          <div class="w-8 h-8 rounded-sm bg-dasa-blue text-on-dasa-blue flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">deployed_code</span>
+          </div>
+          <span class="font-headline text-headline-md text-navy-ink tracking-tight" data-design-text-token="headline-md">radian-kit</span>
+        </div>
+
+        <!-- 4 Menu Items -->
+        <nav aria-label="Navigasi utama" class="flex flex-col gap-1">
+          <a href="#proyek-saya" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-muted-ink hover:bg-surface-subtle hover:text-navy-ink transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">folder_open</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Proyek Saya</span>
+          </a>
+
+          <a href="#papan-perakitan" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-muted-ink hover:bg-surface-subtle hover:text-navy-ink transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">dashboard_customize</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Papan Perakitan</span>
+          </a>
+
+          <a href="#katalog-workspace" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-muted-ink hover:bg-surface-subtle hover:text-navy-ink transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">widgets</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Katalog &amp; Workspace</span>
+          </a>
+
+          <a href="#pengaturan-ai" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-full bg-dasa-blue-container text-dasa-blue transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px; font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">tune</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Pengaturan &amp; AI</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Light/Dark Theme Toggle at Bottom -->
+      <div class="pt-4 border-t border-cool-border px-2">
+        <div class="flex items-center justify-between gap-2 py-1.5">
+          <div class="flex items-center gap-2 text-muted-ink">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">light_mode</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Mode Terang</span>
+          </div>
+          <button type="button" role="switch" aria-checked="false" aria-label="Ubah ke mode gelap" class="relative inline-flex items-center w-10 h-5 rounded-full bg-surface-subtle border border-cool-border p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dasa-blue">
+            <span class="w-4 h-4 rounded-full bg-pure-white border border-cool-border translate-x-0 transition-transform duration-state-change ease-state-change"></span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 px-8 py-7 flex flex-col gap-6">
+      <!-- Page Header -->
+      <header class="max-w-3xl flex items-center justify-between gap-4">
+        <div class="flex flex-col gap-1 min-w-0">
+          <h1 class="font-headline text-headline-lg text-navy-ink" data-design-text-token="headline-lg">Pengaturan &amp; AI</h1>
+          <p class="font-body text-body-md text-muted-ink" data-design-text-token="body-md">
+            Atur preferensi aplikasi desktop, keamanan workspace lokal, dan asisten AI untuk perakitan.
+          </p>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-2 h-10 px-6 rounded-full bg-dasa-orange text-on-dasa-orange font-headline text-label-lg shrink-0 whitespace-nowrap transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dasa-blue focus-visible:ring-offset-2">
+          <span data-design-text-token="label-lg">Simpan Pengaturan</span>
+        </button>
+      </header>
+
+      <div class="max-w-3xl flex flex-col gap-5">
+        <!-- Section 1: Asisten AI & Model Lokal -->
+        <section aria-labelledby="heading-ai" class="bg-pure-white border border-cool-border rounded-lg p-6 flex flex-col gap-5">
+          <div class="flex items-center justify-between gap-3 pb-3 border-b border-cool-border">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-sm bg-dasa-blue-container text-dasa-blue flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">auto_awesome</span>
+              </div>
+              <h2 id="heading-ai" class="font-headline text-headline-md text-navy-ink" data-design-text-token="headline-md">Asisten AI &amp; Model Lokal</h2>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-container text-on-emerald-container font-label text-label-sm" data-design-text-token="label-sm">Berjalan Lokal</span>
+          </div>
+
+          <!-- Toggle 1 -->
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-sm text-navy-ink" data-design-text-token="title-sm">Aktifkan Asisten Perakitan AI</span>
+              <span class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">
+                Bantu menyarankan komponen yang cocok dan memeriksa konflik prasyarat secara otomatis.
+              </span>
+            </div>
+            <button data-component-id="toggle-on" data-component-type="toggle" data-component-variant="on" type="button" role="switch" aria-checked="true" aria-label="Aktifkan Asisten Perakitan AI" class="relative inline-flex items-center w-11 h-6 rounded-full bg-dasa-blue p-0.5 shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dasa-blue">
+              <span class="w-5 h-5 rounded-full bg-pure-white translate-x-5 transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+
+          <!-- Model Provider & Name -->
+          <div class="grid grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-navy-ink" data-design-text-token="label-md">Penyedia Model</span>
+              <select class="h-10 px-3 rounded-sm bg-soft-ice border border-cool-border font-body text-body-sm text-navy-ink focus:outline-none focus:bg-pure-white focus:border-dasa-blue focus:ring-2 focus:ring-dasa-blue-container">
+                <option selected>Ollama (Lokal — Tanpa Mengirim Kode Keluar)</option>
+                <option>LM Studio (Lokal)</option>
+                <option>Nonaktif (Mode Manual Saja)</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-navy-ink" data-design-text-token="label-md">Nama Model Aktif</span>
+              <input type="text" value="qwen2.5-coder:7b" class="h-10 px-3 rounded-sm bg-soft-ice border border-cool-border font-mono text-mono-sm text-navy-ink focus:outline-none focus:bg-pure-white focus:border-dasa-blue focus:ring-2 focus:ring-dasa-blue-container">
+            </label>
+          </div>
+
+          <!-- Toggle 2 -->
+          <div class="flex items-center justify-between gap-4 pt-2 border-t border-cool-border">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-sm text-navy-ink" data-design-text-token="title-sm">Sertakan DESIGN.md dalam Konteks AI</span>
+              <span class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">
+                Pastikan komponen UI yang disesuaikan AI mengikuti token warna dan tipografi proyek Anda.
+              </span>
+            </div>
+            <button data-component-id="toggle-on" data-component-type="toggle" data-component-variant="on" type="button" role="switch" aria-checked="true" aria-label="Sertakan DESIGN.md dalam Konteks AI" class="relative inline-flex items-center w-11 h-6 rounded-full bg-dasa-blue p-0.5 shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dasa-blue">
+              <span class="w-5 h-5 rounded-full bg-pure-white translate-x-5 transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Section 2: Keamanan & Verifikasi Workspace -->
+        <section aria-labelledby="heading-security" class="bg-pure-white border border-cool-border rounded-lg p-6 flex flex-col gap-5">
+          <div class="flex items-center gap-2.5 pb-3 border-b border-cool-border">
+            <div class="w-8 h-8 rounded-sm bg-amber-container text-on-amber-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">shield</span>
+            </div>
+            <h2 id="heading-security" class="font-headline text-headline-md text-navy-ink" data-design-text-token="headline-md">Keamanan &amp; Verifikasi Workspace</h2>
+          </div>
+
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-sm text-navy-ink" data-design-text-token="title-sm">Peringatkan Sebelum Memasang Komponen Komunitas</span>
+              <span class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">
+                Tampilkan pemberitahuan kepercayaan saat pratinjau perubahan jika ada komponen komunitas.
+              </span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Peringatkan Sebelum Memasang Komponen Komunitas" class="relative inline-flex items-center w-11 h-6 rounded-full bg-dasa-blue p-0.5 shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dasa-blue">
+              <span class="w-5 h-5 rounded-full bg-pure-white translate-x-5 transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-4 pt-2 border-t border-cool-border">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-sm text-navy-ink" data-design-text-token="title-sm">Verifikasi Integritas Otomatis</span>
+              <span class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">
+                Periksa kecocokan berkas komponen sebelum disalin ke folder proyek lokal Anda.
+              </span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Verifikasi Integritas Otomatis" class="relative inline-flex items-center w-11 h-6 rounded-full bg-dasa-blue p-0.5 shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dasa-blue">
+              <span class="w-5 h-5 rounded-full bg-pure-white translate-x-5 transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Section 3: Lingkungan Lokal & Tampilan -->
+        <section aria-labelledby="heading-env" class="bg-pure-white border border-cool-border rounded-lg p-6 flex flex-col gap-5">
+          <div class="flex items-center gap-2.5 pb-3 border-b border-cool-border">
+            <div class="w-8 h-8 rounded-sm bg-surface-subtle text-navy-ink flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">folder_managed</span>
+            </div>
+            <h2 id="heading-env" class="font-headline text-headline-md text-navy-ink" data-design-text-token="headline-md">Lingkungan Lokal &amp; Tampilan</h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-navy-ink" data-design-text-token="label-md">Direktori Default Proyek</span>
+              <input type="text" value="~/Projects" class="h-10 px-3 rounded-sm bg-soft-ice border border-cool-border font-mono text-mono-sm text-navy-ink focus:outline-none focus:bg-pure-white focus:border-dasa-blue focus:ring-2 focus:ring-dasa-blue-container">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-navy-ink" data-design-text-token="label-md">Tema Antarmuka</span>
+              <select class="h-10 px-3 rounded-sm bg-soft-ice border border-cool-border font-body text-body-sm text-navy-ink focus:outline-none focus:bg-pure-white focus:border-dasa-blue focus:ring-2 focus:ring-dasa-blue-container">
+                <option selected>Mode Terang (Dasa UI)</option>
+                <option>Mode Gelap (Deep Navy)</option>
+                <option>Ikuti Pengaturan Sistem</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <!-- Section 4: Pemeliharaan Cache (isolated at bottom) -->
+        <section aria-labelledby="heading-cache" class="bg-pure-white border border-cool-border rounded-lg p-5 flex items-center justify-between gap-4">
+          <div class="flex flex-col gap-0.5">
+            <h2 id="heading-cache" class="font-title text-title-sm text-navy-ink" data-design-text-token="title-sm">Pemeliharaan Cache Katalog</h2>
+            <p class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">
+              Menghapus salinan sementara katalog lokal tanpa mengubah proyek yang sudah dibuat.
+            </p>
+          </div>
+          <button type="button" class="inline-flex items-center gap-2 h-9 px-4 rounded-full bg-error-container text-on-error-container font-label text-label-md hover:opacity-90 transition-opacity duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">delete_sweep</span>
+            <span data-design-text-token="label-md">Bersihkan Cache Lokal</span>
+          </button>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+
+</body></html>

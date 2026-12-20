@@ -1,0 +1,53 @@
+schema_version: '1.1'
+namespace: official
+slug: dashboard-shell
+version: 1.0.0
+type: ui-copy
+meta:
+  title: Dashboard Shell
+  summary: 'Kerangka dashboard berbasis slot: sidebar, navbar, area konten, dan panel kanan opsional.'
+  category: Fondasi UI & Layout
+  author: Rahadian Hadi
+  license: MIT
+  tags:
+  - cotton
+  - dasa-ui
+  - layout
+compatibility:
+  stack: django
+  runtime:
+    python: '>=3.12'
+    django: '>=5.2,<7.0'
+requires:
+- '@official/dasa-ui-base@>=1.0.0'
+parameters:
+- name: sidebar_width
+  label: Lebar Sidebar
+  type: string
+  default: 240px
+- name: right_columns
+  label: Kolom Panel Kanan (CSS grid)
+  type: string
+  default: ' 280px'
+install:
+  copy_files:
+  - src: files/templates/cotton/dashboard/shell.html
+    dest: templates/cotton/dashboard/shell.html
+  - src: files/templates/cotton/dashboard/sidebar.html
+    dest: templates/cotton/dashboard/sidebar.html
+  - src: files/templates/cotton/dashboard/navbar.html
+    dest: templates/cotton/dashboard/navbar.html
+  - src: files/templates/cotton/dashboard/right_panel.html
+    dest: templates/cotton/dashboard/right_panel.html
+  hooks_policy: forbidden
+usage:
+  quick_start: Bungkus halaman internal dengan `<c-dashboard.shell>` dan isi slot sidebar, navbar, serta konten.
+  ai_hint: Gunakan komponen <c-dashboard.shell> untuk semua halaman dashboard; jangan membuat layout sidebar atau navbar terpisah.
+design_md:
+  tokens:
+    components:
+      dashboard-shell: <c-dashboard.shell> dengan slot sidebar, navbar, konten, panel kanan
+    do:
+    - Bungkus halaman internal dengan <c-dashboard.shell>
+    dont:
+    - Jangan membuat sidebar/navbar kedua

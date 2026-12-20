@@ -1,0 +1,23 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:{{ project_slug }}/core/constants/app_strings.dart';
+import 'package:{{ project_slug }}/core/router/app_router.dart';
+import 'package:{{ project_slug }}/core/theme/app_theme.dart';
+import 'package:{{ project_slug }}/kit/kit_providers.dart';
+
+/// Widget akar: tema, router, dan inisialisasi provider komponen radian-kit.
+class App extends ConsumerWidget {
+  const App({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    for (final watchProvider in kitProviders) {
+      watchProvider(ref);
+    }
+    return MaterialApp.router(
+      title: AppStrings.appName,
+      theme: AppTheme.light(),
+      routerConfig: appRouter,
+    );
+  }
+}

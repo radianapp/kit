@@ -1,0 +1,48 @@
+schema_version: '1.1'
+namespace: official
+slug: flutter-settings-screen
+version: 1.0.0
+type: ui-copy
+meta:
+  title: Layar Pengaturan (Flutter)
+  summary: Layar /settings dengan state Riverpod (Notifier) dan tes unit; contoh pola fitur feature-first.
+  category: Komponen UI Interaktif
+  author: Rahadian Hadi
+  license: MIT
+  tags:
+  - flutter
+  - riverpod
+  - settings
+compatibility:
+  stack: flutter
+  runtime:
+    flutter: '>=3.27'
+parameters:
+- name: package_name
+  label: Nama Paket Dart Proyek
+  type: string
+  default: app
+  required: true
+  help_text: Samakan dengan `name:` di pubspec.yaml proyek (snake_case).
+install:
+  copy_files:
+  - src: files/lib/features/settings/application/settings_state.dart
+    dest: lib/features/settings/application/settings_state.dart
+  - src: files/lib/features/settings/application/settings_provider.dart
+    dest: lib/features/settings/application/settings_provider.dart
+  - src: files/lib/features/settings/presentation/screens/settings_screen.dart
+    dest: lib/features/settings/presentation/screens/settings_screen.dart
+  - src: files/test/features/settings/settings_provider_test.dart
+    dest: test/features/settings/settings_provider_test.dart
+  wiring:
+    routes:
+    - path: /settings
+      import_uri: package:[[ package_name ]]/features/settings/presentation/screens/settings_screen.dart
+      builder: SettingsScreen
+    providers:
+    - import_uri: package:[[ package_name ]]/features/settings/application/settings_provider.dart
+      symbol: settingsProvider
+  hooks_policy: forbidden
+usage:
+  quick_start: Buka rute `/settings` (mis. `context.go('/settings')`); ganti penyimpanan in-memory di `settings_provider.dart`.
+  ai_hint: 'Pola fitur: state immutable (copyWith), Notifier Riverpod, layar ConsumerWidget, rute di kitRoutes; salin polanya untuk fitur baru.'

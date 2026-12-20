@@ -1,0 +1,15 @@
+project_name:
+  type: str
+  help: Nama proyek
+  default: Aplikasi Saya
+
+project_slug:
+  type: str
+  when: false
+  default: "{{ project_name | lower | replace(' ', '-') | replace('_', '-') }}"
+
+_templates_suffix: .jinja
+_exclude:
+  - copier.yml
+  - "*.pyc"
+  - __pycache__

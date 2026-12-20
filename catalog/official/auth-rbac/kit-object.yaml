@@ -1,0 +1,37 @@
+schema_version: '1.1'
+namespace: official
+slug: auth-rbac
+version: 1.0.0
+type: package
+meta:
+  title: Autentikasi & Peran
+  summary: Masuk/daftar/lupa sandi lewat django-allauth dengan peran dasar berbasis Group Django.
+  category: Fitur Inti Backend
+  author: Rahadian Hadi
+  license: MIT
+  tags:
+  - auth
+  - allauth
+  - rbac
+compatibility:
+  stack: django
+  runtime:
+    python: '>=3.12'
+    django: '>=5.2,<7.0'
+install:
+  packages:
+  - django-allauth>=65
+  wiring:
+    django_apps:
+    - allauth
+    - allauth.account
+    middleware:
+    - allauth.account.middleware.AccountMiddleware
+    url_includes:
+    - prefix: accounts/
+      module: allauth.urls
+  has_migrations: true
+  hooks_policy: forbidden
+usage:
+  quick_start: Jalankan `uv run python manage.py migrate`; halaman masuk ada di `/accounts/login/`. Buat Group Admin/Staff/Member lewat admin.
+  ai_hint: Autentikasi memakai django-allauth di /accounts/; batasi akses dengan Group Django dan permission, bukan pengecekan manual.

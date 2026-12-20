@@ -1,0 +1,8 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/auth-layout.css' %}">
+<main class="auth-layout">
+  <section class="card auth-layout__card">
+    <header class="auth-layout__brand">[[ brand_name ]]</header>
+    {{ slot }}
+  </section>
+</main>

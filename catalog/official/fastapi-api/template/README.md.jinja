@@ -1,0 +1,18 @@
+# {{ project_name }}
+
+Layanan API FastAPI yang dirakit dengan radian-kit (`kit.yaml`, `kit.lock.toml`).
+
+## Mulai
+
+```bash
+cp .env.sample .env     # lalu isi nilai asli; .env tidak di-commit
+uv sync
+uv run uvicorn app.main:app --reload
+```
+
+Dokumentasi interaktif ada di `/docs`; cek kesehatan di `/health`. Tes: `uv run pytest`.
+
+## Menambah komponen
+
+Pasang komponen dengan `radian-kit add`. Router, middleware, dan hook lifespan didaftarkan otomatis di
+`app/kit_registry.py` (jangan disunting manual) dan dimuat oleh `app/kit_loader.py`; `app/main.py` tidak perlu diubah.

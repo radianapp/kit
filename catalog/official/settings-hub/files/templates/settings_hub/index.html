@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Pengaturan — {{ app_name }}{% endblock %}
+{% block content %}
+<h1>Pengaturan</h1>
+{% if sections %}
+<ul class="settings-hub">
+  {% for s in sections %}
+  <li class="card"><a href="{% url s.url_name %}"><strong>{{ s.title }}</strong></a>
+    {% if s.description %}<p>{{ s.description }}</p>{% endif %}</li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>Belum ada bagian pengaturan. Daftarkan dengan <code>register_section</code>.</p>
+{% endif %}
+{% endblock %}

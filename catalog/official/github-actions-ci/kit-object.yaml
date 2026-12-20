@@ -1,0 +1,33 @@
+schema_version: '1.1'
+namespace: official
+slug: github-actions-ci
+version: 1.0.0
+type: command
+meta:
+  title: GitHub Actions CI
+  summary: 'Alur CI GitHub Actions: pasang dengan uv, lint ruff, lalu pytest pada setiap push dan pull request.'
+  category: Perintah Kerja & DevOps
+  author: Rahadian Hadi
+  license: MIT
+  tags:
+  - ci
+  - github
+  - devops
+compatibility:
+  stack: django
+  runtime:
+    python: '>=3.12'
+    django: '>=5.2,<7.0'
+parameters:
+- name: python_version
+  label: Versi Python
+  type: string
+  default: '3.12'
+install:
+  copy_files:
+  - src: files/.github/workflows/ci.yml
+    dest: .github/workflows/ci.yml
+  hooks_policy: forbidden
+usage:
+  quick_start: Commit `.github/workflows/ci.yml`; CI berjalan otomatis pada push ke main dan pull request.
+  ai_hint: CI ada di .github/workflows/ci.yml dan menjalankan uv run ruff check . serta uv run pytest; ubah perintah di sana, bukan membuat alur kedua.

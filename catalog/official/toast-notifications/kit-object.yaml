@@ -1,0 +1,46 @@
+schema_version: '1.1'
+namespace: official
+slug: toast-notifications
+version: 1.0.0
+type: ui-copy
+meta:
+  title: Notifikasi Toast
+  summary: Notifikasi toast tanpa reload halaman lewat header HX-Trigger; pesan selalu ditampilkan sebagai teks.
+  category: Komponen UI Interaktif
+  author: Rahadian Hadi
+  license: MIT
+  tags:
+  - htmx
+  - toast
+compatibility:
+  stack: django
+  runtime:
+    python: '>=3.12'
+    django: '>=5.2,<7.0'
+requires:
+- '@official/dasa-ui-base@>=1.0.0'
+parameters:
+- name: duration_ms
+  label: Lama Tampil (ms)
+  type: int
+  default: 4000
+install:
+  copy_files:
+  - src: files/templates/cotton/toast_container.html
+    dest: templates/cotton/toast_container.html
+  - src: files/static/js/toast.js
+    dest: static/js/toast.js
+  - src: files/apps/toast_ui/__init__.py
+    dest: apps/toast_ui/__init__.py
+  - src: files/apps/toast_ui/toast.py
+    dest: apps/toast_ui/toast.py
+  hooks_policy: forbidden
+usage:
+  quick_start: Letakkan `<c-toast-container>` di base.html; di view panggil `add_toast(response, 'Tersimpan', 'success')`.
+  ai_hint: Notifikasi memakai add_toast dari apps.toast_ui.toast dan <c-toast-container>; jangan membuat alert JavaScript sendiri.
+design_md:
+  tokens:
+    components:
+      toast: add_toast(response, pesan, level) + <c-toast-container>
+    dont:
+    - Jangan memakai alert() untuk notifikasi

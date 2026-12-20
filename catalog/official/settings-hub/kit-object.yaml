@@ -1,0 +1,46 @@
+schema_version: '1.1'
+namespace: official
+slug: settings-hub
+version: 1.0.0
+type: ui-copy
+meta:
+  title: Halaman Pengaturan
+  summary: Halaman /settings/ yang mendaftar bagian pengaturan dari aplikasi lain lewat registry sederhana.
+  category: Komponen UI Interaktif
+  author: Rahadian Hadi
+  license: MIT
+  tags:
+  - htmx
+  - settings
+compatibility:
+  stack: django
+  runtime:
+    python: '>=3.12'
+    django: '>=5.2,<7.0'
+requires:
+- '@official/dasa-ui-base@>=1.0.0'
+parameters:
+- name: app_name
+  label: Nama Aplikasi
+  type: string
+  default: Aplikasi Saya
+install:
+  copy_files:
+  - src: files/apps/settings_hub/__init__.py
+    dest: apps/settings_hub/__init__.py
+  - src: files/apps/settings_hub/registry.py
+    dest: apps/settings_hub/registry.py
+  - src: files/apps/settings_hub/views.py
+    dest: apps/settings_hub/views.py
+  - src: files/apps/settings_hub/urls.py
+    dest: apps/settings_hub/urls.py
+  - src: files/templates/settings_hub/index.html
+    dest: templates/settings_hub/index.html
+  wiring:
+    url_includes:
+    - prefix: settings/
+      module: apps.settings_hub.urls
+  hooks_policy: forbidden
+usage:
+  quick_start: Buka `/settings/`; daftarkan bagian dengan `register_section('profil', 'Profil', 'accounts:profile')` di `AppConfig.ready()`.
+  ai_hint: Halaman pengaturan ada di /settings/; tambahkan bagian baru dengan register_section dari apps.settings_hub.registry, jangan membuat halaman pengaturan terpisah.

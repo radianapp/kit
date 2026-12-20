@@ -1,0 +1,49 @@
+schema_version: '1.1'
+namespace: official
+slug: search-filter-bar
+version: 1.0.0
+type: ui-copy
+meta:
+  title: Pencarian & Filter
+  summary: Bilah cari HTMX dengan jeda ketik dan helper queryset aman untuk daftar data.
+  category: Komponen UI Interaktif
+  author: Rahadian Hadi
+  license: MIT
+  tags:
+  - htmx
+  - search
+  - filter
+compatibility:
+  stack: django
+  runtime:
+    python: '>=3.12'
+    django: '>=5.2,<7.0'
+requires:
+- '@official/dasa-ui-base@>=1.0.0'
+parameters:
+- name: debounce_ms
+  label: Jeda Ketik (ms)
+  type: int
+  default: 300
+- name: param_name
+  label: Nama Parameter Query
+  type: string
+  default: q
+install:
+  copy_files:
+  - src: files/templates/cotton/search_bar.html
+    dest: templates/cotton/search_bar.html
+  - src: files/apps/search_ui/__init__.py
+    dest: apps/search_ui/__init__.py
+  - src: files/apps/search_ui/filters.py
+    dest: apps/search_ui/filters.py
+  hooks_policy: forbidden
+usage:
+  quick_start: Letakkan `<c-search-bar action="/produk/" target="#daftar" />` di halaman daftar dan panggil `apply_search(qs, request.GET.get('q'), ['nama'])` di view.
+  ai_hint: Pencarian memakai <c-search-bar> dan apply_search dari apps.search_ui.filters; jangan menyusun filter LIKE dengan SQL mentah.
+design_md:
+  tokens:
+    components:
+      search-filter-bar: <c-search-bar> + apply_search(queryset, term, fields)
+    dont:
+    - Jangan menyusun filter pencarian dengan SQL mentah

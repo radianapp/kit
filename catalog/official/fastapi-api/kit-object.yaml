@@ -1,0 +1,26 @@
+schema_version: '1.1'
+namespace: official
+slug: fastapi-api
+version: 1.0.0
+type: template
+meta:
+  title: Layanan API (FastAPI)
+  summary: Layanan API FastAPI dengan pydantic-settings, endpoint /health, dan registry wiring terisolasi.
+  category: Template Utama
+  author: Rahadian Hadi
+  license: MIT
+  tags:
+  - fastapi
+  - pydantic
+  - uv
+compatibility:
+  stack: fastapi
+  runtime:
+    python: '>=3.12'
+    fastapi: '>=0.115,<1.0'
+install:
+  copier_source: ./template
+  hooks_policy: forbidden
+usage:
+  quick_start: Salin `.env.sample` ke `.env`, jalankan `uv sync`, lalu `uv run uvicorn app.main:app --reload` dan buka /docs. Tambah komponen dengan `radian-kit add`.
+  ai_hint: Router, middleware, dan hook lifespan didaftarkan lewat radian-kit (app/kit_registry.py, dimuat app/kit_loader.py); jangan menyunting app/kit_registry.py dan jangan mendaftarkannya manual di app/main.py.

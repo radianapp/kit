@@ -1,0 +1,34 @@
+schema_version: '1.1'
+namespace: official
+slug: audit-log
+version: 1.0.0
+type: package
+meta:
+  title: Catatan Audit
+  summary: Mencatat perubahan data dan aktivitas pengguna otomatis lewat django-auditlog.
+  category: Fitur Inti Backend
+  author: Rahadian Hadi
+  license: MIT
+  tags:
+  - audit
+  - auditlog
+compatibility:
+  stack: django
+  runtime:
+    python: '>=3.12'
+    django: '>=5.2,<7.0'
+requires:
+- '@official/auth-rbac@>=1.0.0'
+install:
+  packages:
+  - django-auditlog>=3
+  wiring:
+    django_apps:
+    - auditlog
+    middleware:
+    - auditlog.middleware.AuditlogMiddleware
+  has_migrations: true
+  hooks_policy: forbidden
+usage:
+  quick_start: Jalankan `uv run python manage.py migrate`; daftarkan model dengan `auditlog.register(Model)` dan lihat riwayat di admin.
+  ai_hint: Daftarkan model yang perlu dilacak dengan auditlog.register(Model); jangan menulis tabel audit sendiri.

@@ -1,0 +1,6 @@
+<input type="search" name="q" placeholder="Cari…" hx-get="{{ search_url }}" hx-trigger="keyup changed delay:300ms"
+       hx-target="#crud-rows" aria-label="Cari">
+<table>
+  <thead><tr>{{ head }}</tr></thead>
+  <tbody id="crud-rows">{{ slot }}</tbody>
+</table>

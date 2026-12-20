@@ -1,0 +1,47 @@
+schema_version: '1.1'
+namespace: official
+slug: celery-worker
+version: 1.0.0
+type: package
+meta:
+  title: Celery Worker
+  summary: Aplikasi Celery dengan broker Redis dari environment dan tugas contoh ping.
+  category: Modul AI & Background
+  author: Rahadian Hadi
+  license: MIT
+  tags:
+  - celery
+  - redis
+  - background
+compatibility:
+  stack: django
+  runtime:
+    python: '>=3.12'
+    django: '>=5.2,<7.0'
+parameters:
+- name: project_slug
+  label: Nama Antrean
+  type: string
+  default: app
+install:
+  packages:
+  - celery>=5.4
+  - redis>=5
+  copy_files:
+  - src: files/config/celery_app.py
+    dest: config/celery_app.py
+  - src: files/apps/core/tasks.py
+    dest: apps/core/tasks.py
+  env_contract:
+  - key: REDIS_URL
+    description: URL broker Redis (bawaan redis://localhost:6379/0)
+    required: false
+    example: redis://localhost:6379/0
+  - key: CELERY_EAGER
+    description: true agar tugas berjalan langsung (tes/dev)
+    required: false
+    example: 'false'
+  hooks_policy: forbidden
+usage:
+  quick_start: Tambahkan `from .celery_app import app as celery_app` ke `config/__init__.py`, isi `REDIS_URL`, lalu jalankan `uv run celery -A config.celery_app worker -l info`.
+  ai_hint: Tugas latar belakang memakai @shared_task di tasks.py tiap app dan config.celery_app; jangan menjalankan pekerjaan lama di view.

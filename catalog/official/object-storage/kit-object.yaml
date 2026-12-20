@@ -1,0 +1,42 @@
+schema_version: '1.1'
+namespace: official
+slug: object-storage
+version: 1.0.0
+type: package
+meta:
+  title: Object Storage (S3/MinIO)
+  summary: Penyimpanan berkas S3 atau MinIO lewat django-storages dengan fallback ke disk lokal.
+  category: Fitur Inti Backend
+  author: Rahadian Hadi
+  license: MIT
+  tags:
+  - s3
+  - minio
+  - storage
+compatibility:
+  stack: django
+  runtime:
+    python: '>=3.12'
+    django: '>=5.2,<7.0'
+install:
+  packages:
+  - django-storages[s3]>=1.14
+  copy_files:
+  - src: files/config/storage.py
+    dest: config/storage.py
+  wiring:
+    django_apps:
+    - storages
+  env_contract:
+  - key: S3_BUCKET
+    description: Nama bucket; kosong = simpan di disk lokal
+    required: false
+    example: media-app
+  - key: S3_ENDPOINT_URL
+    description: Endpoint MinIO/S3-kompatibel (opsional)
+    required: false
+    example: http://localhost:9000
+  hooks_policy: forbidden
+usage:
+  quick_start: Isi `S3_BUCKET` (dan `S3_ENDPOINT_URL` untuk MinIO) di `.env`, lalu di settings tulis `STORAGES = build_storages(env)` dari `config.storage`.
+  ai_hint: Penyimpanan berkas memakai STORAGES dari config.storage.build_storages; jangan menaruh kunci akses S3 di kode, hanya di environment.

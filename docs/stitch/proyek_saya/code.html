@@ -1,0 +1,415 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyek Saya — radian-kit</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-ice': '#F8FAFE',
+        'pure-white': '#FFFFFF',
+        'cool-border': '#E2E8F0',
+        'navy-ink': '#00092C',
+        'muted-ink': '#414753',
+        'subtle-ink': '#595E6B',
+        'surface-subtle': '#EFF1F5',
+        'dasa-blue': '#086AD8',
+        'on-dasa-blue': '#FFFFFF',
+        'dasa-blue-container': '#EDF0FF',
+        'on-dasa-blue-container': '#001A40',
+        'dasa-orange': '#C94300',
+        'on-dasa-orange': '#FFFFFF',
+        'emerald': '#10B981',
+        'emerald-container': '#ECFDF5',
+        'on-emerald-container': '#065F46',
+        'amber-container': '#FEF3C7',
+        'on-amber-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'dark-canvas': '#05081C',
+        'dark-surface': '#0E1530',
+        'dark-surface-subtle': '#161F42',
+        'dark-border': '#1E293B',
+        'dark-ink': '#F1F5F9',
+        'dark-muted-ink': '#CBD5E1',
+        'dark-subtle-ink': '#94A3B8',
+        'dark-blue-container': '#10284E',
+        'on-dark-blue-container': '#93C5FD',
+        'dark-emerald-container': '#064E3B',
+        'on-dark-emerald-container': '#6EE7B7',
+        'dark-amber-container': '#451A03',
+        'on-dark-amber-container': '#FCD34D',
+        'dark-error-container': '#450A0A',
+        'on-dark-error': '#FCA5A5',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-soft-ice text-navy-ink font-body antialiased selection:bg-dasa-blue-container selection:text-on-dasa-blue-container">
+
+  <div class="min-h-[1024px] flex bg-soft-ice" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Slim Left Navigation Rail (200px) -->
+    <aside class="w-[200px] shrink-0 bg-pure-white border-r border-cool-border flex flex-col justify-between py-5 px-3 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-2.5 px-2">
+          <div class="w-8 h-8 rounded-sm bg-dasa-blue text-on-dasa-blue flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">deployed_code</span>
+          </div>
+          <span class="font-headline text-headline-md text-navy-ink tracking-tight" data-design-text-token="headline-md">radian-kit</span>
+        </div>
+
+        <!-- 4 Menu Items -->
+        <nav aria-label="Navigasi utama" class="flex flex-col gap-1">
+          <a href="#proyek-saya" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-full bg-dasa-blue-container text-dasa-blue transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px; font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder_open</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Proyek Saya</span>
+          </a>
+
+          <a href="#papan-perakitan" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-muted-ink hover:bg-surface-subtle hover:text-navy-ink transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">dashboard_customize</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Papan Perakitan</span>
+          </a>
+
+          <a href="#katalog-workspace" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-muted-ink hover:bg-surface-subtle hover:text-navy-ink transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">widgets</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Katalog &amp; Workspace</span>
+          </a>
+
+          <a href="#pengaturan-ai" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-muted-ink hover:bg-surface-subtle hover:text-navy-ink transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">tune</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Pengaturan &amp; AI</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Light/Dark Theme Toggle at Bottom -->
+      <div class="pt-4 border-t border-cool-border px-2">
+        <div class="flex items-center justify-between gap-2 py-1.5">
+          <div class="flex items-center gap-2 text-muted-ink">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">light_mode</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Mode Terang</span>
+          </div>
+          <button type="button" role="switch" aria-checked="false" aria-label="Ubah ke mode gelap" class="relative inline-flex items-center w-10 h-5 rounded-full bg-surface-subtle border border-cool-border p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dasa-blue">
+            <span class="w-4 h-4 rounded-full bg-pure-white border border-cool-border translate-x-0 transition-transform duration-state-change ease-state-change"></span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 px-8 py-7 flex flex-col gap-6">
+      <!-- Page Header -->
+      <header class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-navy-ink" data-design-text-token="headline-lg">Proyek Saya</h1>
+          <p class="font-body text-body-md text-muted-ink" data-design-text-token="body-md">
+            Kelola proyek lokal yang terhubung dengan radian-kit dan pantau status komponennya.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-pure-white border border-cool-border text-navy-ink font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dasa-blue">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">drive_folder_upload</span>
+            <span data-design-text-token="label-lg">Impor Folder Lokal</span>
+          </button>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-2 h-10 px-6 rounded-full bg-dasa-orange text-on-dasa-orange font-headline text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dasa-blue focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Buat Proyek Baru</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Search & Filter Bar -->
+      <section aria-label="Filter proyek" class="flex flex-wrap items-center justify-between gap-4 bg-pure-white border border-cool-border rounded-lg p-3.5">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="relative flex items-center w-80">
+          <span class="sr-only">Cari proyek lokal</span>
+          <span class="material-symbols-outlined text-subtle-ink absolute left-3 pointer-events-none" style="font-size: 18px;" aria-hidden="true">search</span>
+          <input type="search" placeholder="Cari proyek lokal..." class="w-full h-9 pl-9 pr-3 rounded-full bg-soft-ice border border-cool-border font-body text-body-sm text-navy-ink placeholder:text-subtle-ink focus:outline-none focus:bg-pure-white focus:border-dasa-blue focus:ring-2 focus:ring-dasa-blue-container">
+        </label>
+
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter status proyek">
+          <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-dasa-blue-container border border-dasa-blue text-on-dasa-blue-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Semua</span>
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">4</span>
+          </button>
+
+          <button data-component-id="chip-filter-idle" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-pure-white border border-cool-border text-muted-ink font-label text-label-md hover:bg-surface-subtle hover:text-navy-ink transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Django</span>
+          </button>
+
+          <button data-component-id="chip-filter-idle" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-pure-white border border-cool-border text-muted-ink font-label text-label-md hover:bg-surface-subtle hover:text-navy-ink transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Tersinkron</span>
+          </button>
+
+          <button data-component-id="chip-filter-idle" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-pure-white border border-cool-border text-muted-ink font-label text-label-md hover:bg-surface-subtle hover:text-navy-ink transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Perlu Perhatian</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Projects Grid -->
+      <section aria-label="Daftar proyek lokal" class="grid grid-cols-2 gap-5 items-stretch">
+
+        <!-- Card 1: toko-katalog (Active) -->
+        <article data-component-id="card-project" data-component-type="card" data-component-variant="project" class="bg-pure-white border border-dasa-blue rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-md bg-dasa-blue-container text-dasa-blue flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">storefront</span>
+                </div>
+                <div class="flex flex-col">
+                  <div class="flex items-center gap-2">
+                    <h2 class="font-headline text-headline-md text-navy-ink whitespace-nowrap" data-design-text-token="headline-md">toko-katalog</h2>
+                    <span class="px-2 py-0.5 rounded-full bg-dasa-blue-container text-on-dasa-blue-container font-label text-label-sm whitespace-nowrap shrink-0" data-design-text-token="label-sm">Sedang Dibuka</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-subtle-ink" data-design-text-token="mono-sm">~/Projects/toko-katalog</span>
+                </div>
+              </div>
+
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-container text-on-emerald-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">check_circle</span>
+                <span>Tersinkron ke kit.yaml</span>
+              </span>
+            </div>
+
+            <p class="font-body text-body-md text-muted-ink" data-design-text-token="body-md">
+              Aplikasi katalog produk dan manajemen pesanan internal berbasis Django 5.1 dengan tema Dasa UI.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-surface-subtle text-navy-ink font-label text-label-sm" data-design-text-token="label-sm">Django 5.1</span>
+              <span class="px-2.5 py-1 rounded-full bg-surface-subtle text-muted-ink font-label text-label-sm tabular-nums" data-design-text-token="label-sm">6 komponen terpasang</span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-container text-on-amber-container font-label text-label-sm" data-design-text-token="label-sm">1 prasyarat perlu dicek</span>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-cool-border flex items-center justify-between gap-3">
+            <span class="font-body text-body-sm text-subtle-ink" data-design-text-token="body-sm">Diubah baru saja</span>
+            <div class="flex items-center gap-2">
+              <button type="button" class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-pure-white border border-cool-border text-navy-ink font-label text-label-md hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Periksa Proyek</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-dasa-blue text-on-dasa-blue font-label text-label-md hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Buka di Papan Perakitan</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: portal-klinik -->
+        <article data-component-id="card-project" data-component-type="card" data-component-variant="project" class="bg-pure-white border border-cool-border rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-md bg-surface-subtle text-navy-ink flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">medical_services</span>
+                </div>
+                <div class="flex flex-col">
+                  <h2 class="font-headline text-headline-md text-navy-ink" data-design-text-token="headline-md">portal-klinik</h2>
+                  <span class="font-mono text-mono-sm text-subtle-ink" data-design-text-token="mono-sm">~/Projects/portal-klinik</span>
+                </div>
+              </div>
+
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-container text-on-emerald-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">check_circle</span>
+                <span>Tersinkron ke kit.yaml</span>
+              </span>
+            </div>
+
+            <p class="font-body text-body-md text-muted-ink" data-design-text-token="body-md">
+              Sistem pendaftaran pasien, jadwal praktik dokter, dan rekam ringkas untuk klinik pratama.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-surface-subtle text-navy-ink font-label text-label-sm" data-design-text-token="label-sm">Django 5.1</span>
+              <span class="px-2.5 py-1 rounded-full bg-surface-subtle text-muted-ink font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4 komponen terpasang</span>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-cool-border flex items-center justify-between gap-3">
+            <span class="font-body text-body-sm text-subtle-ink" data-design-text-token="body-sm">Diubah 2 jam lalu</span>
+            <div class="flex items-center gap-2">
+              <button type="button" class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-pure-white border border-cool-border text-navy-ink font-label text-label-md hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Buka di Papan Perakitan</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: arsip-dokumen -->
+        <article data-component-id="card-project" data-component-type="card" data-component-variant="project" class="bg-pure-white border border-cool-border rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-md bg-surface-subtle text-navy-ink flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">inventory_2</span>
+                </div>
+                <div class="flex flex-col">
+                  <h2 class="font-headline text-headline-md text-navy-ink" data-design-text-token="headline-md">arsip-dokumen</h2>
+                  <span class="font-mono text-mono-sm text-subtle-ink" data-design-text-token="mono-sm">~/Projects/arsip-dokumen</span>
+                </div>
+              </div>
+
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-container text-on-amber-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">update</span>
+                <span>1 pembaruan tersedia</span>
+              </span>
+            </div>
+
+            <p class="font-body text-body-md text-muted-ink" data-design-text-token="body-md">
+              Repositori surat masuk, persetujuan berjenjang, dan pencarian arsip PDF untuk tim operasional.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-surface-subtle text-navy-ink font-label text-label-sm" data-design-text-token="label-sm">Django 5.0</span>
+              <span class="px-2.5 py-1 rounded-full bg-surface-subtle text-muted-ink font-label text-label-sm tabular-nums" data-design-text-token="label-sm">5 komponen terpasang</span>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-cool-border flex items-center justify-between gap-3">
+            <span class="font-body text-body-sm text-subtle-ink" data-design-text-token="body-sm">Diubah 3 hari lalu</span>
+            <div class="flex items-center gap-2">
+              <button type="button" class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-pure-white border border-cool-border text-navy-ink font-label text-label-md hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Buka di Papan Perakitan</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: kasir-internal -->
+        <article data-component-id="card-project" data-component-type="card" data-component-variant="project" class="bg-pure-white border border-cool-border rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-md bg-surface-subtle text-navy-ink flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">point_of_sale</span>
+                </div>
+                <div class="flex flex-col">
+                  <h2 class="font-headline text-headline-md text-navy-ink" data-design-text-token="headline-md">kasir-internal</h2>
+                  <span class="font-mono text-mono-sm text-subtle-ink" data-design-text-token="mono-sm">~/Projects/kasir-internal</span>
+                </div>
+              </div>
+
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-subtle text-muted-ink font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+                <span>Draf Lokal</span>
+              </span>
+            </div>
+
+            <p class="font-body text-body-md text-muted-ink" data-design-text-token="body-md">
+              Pencatatan transaksi harian cabang dan laporan stok ringkas dengan antarmuka HTMX.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-surface-subtle text-navy-ink font-label text-label-sm" data-design-text-token="label-sm">Django 5.1</span>
+              <span class="px-2.5 py-1 rounded-full bg-surface-subtle text-muted-ink font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2 komponen terpasang</span>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-cool-border flex items-center justify-between gap-3">
+            <span class="font-body text-body-sm text-subtle-ink" data-design-text-token="body-sm">Diubah 1 minggu lalu</span>
+            <div class="flex items-center gap-2">
+              <button type="button" class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-pure-white border border-cool-border text-navy-ink font-label text-label-md hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Buka di Papan Perakitan</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Footer Info Strip -->
+      <footer class="mt-auto pt-4 border-t border-cool-border flex items-center justify-between text-subtle-ink">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">folder</span>
+          <span class="font-body text-body-sm" data-design-text-token="body-sm">
+            Lokasi default proyek: <span class="font-mono text-mono-sm text-muted-ink">~/Projects</span>
+          </span>
+        </div>
+        <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">4 proyek lokal terdeteksi</span>
+      </footer>
+    </main>
+  </div>
+
+
+
+</body></html>

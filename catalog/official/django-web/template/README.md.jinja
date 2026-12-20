@@ -1,0 +1,38 @@
+# {{ project_name }}
+
+Proyek Django yang dirakit dengan [radian-kit](https://github.com/) (`kit.yaml`, `kit.lock.toml`).
+
+## Mulai
+
+```bash
+cp .env.sample .env     # lalu isi nilai asli; .env tidak di-commit
+uv sync
+```
+
+`.env` dimuat otomatis oleh `manage.py` (nilai dari environment OS tetap menang). Settings dipilih lewat
+`DJANGO_SETTINGS_MODULE` di `.env` (`config.settings.development` untuk laptop; bawaan production, sehingga lupa
+mengisinya gagal keras, bukan jatuh ke `DEBUG=True`).
+{% if database == "postgresql" %}
+Pilih salah satu sumber PostgreSQL, lalu isi `POSTGRES_*` di `.env` (bawaan: database `{{ project_slug }}`, user
+`postgres`, host `127.0.0.1`, port `5432`):
+
+- **PostgreSQL lokal:** `createdb -U postgres {{ project_slug }}`
+{%- if use_docker %}
+- **Docker:** `docker compose up -d db` (database dibuka hanya di `127.0.0.1`; bila 5432 sudah dipakai, isi
+  `POSTGRES_PORT` di `.env`, mis. 5433).
+{%- endif %}
+{% endif %}
+```bash
+uv run python manage.py migrate
+uv run python manage.py createsuperuser
+uv run python manage.py runserver
+```
+
+Pemeriksaan kesehatan: `GET /health/`. Settings: `development`, `staging` (turunan production), `production`, `test`.
+
+Uji: `uv run pytest`.
+
+## Catatan radian-kit
+
+- `config/kit_apps.py`, `config/kit_urls.py`, `config/kit_middleware.py` dikelola otomatis; jangan disunting manual.
+- Memasang komponen: `radian-kit add <objek>`; memeriksa: `radian-kit verify`.

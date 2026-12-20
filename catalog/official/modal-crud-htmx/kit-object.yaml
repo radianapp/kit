@@ -1,0 +1,50 @@
+schema_version: '1.1'
+namespace: official
+slug: modal-crud-htmx
+version: 1.0.0
+type: ui-copy
+meta:
+  title: Modal Form & Tabel CRUD
+  summary: Modal tambah/ubah dengan validasi 422 HTMX dan tabel daftar dengan pencarian langsung.
+  category: Komponen UI Interaktif
+  author: Rahadian Hadi
+  license: MIT
+  tags:
+  - htmx
+  - cotton
+  - crud
+compatibility:
+  stack: django
+  runtime:
+    python: '>=3.12'
+    django: '>=5.2,<7.0'
+requires:
+- '@official/dasa-ui-base@>=1.0.0'
+parameters:
+- name: modal_id
+  label: ID Elemen Modal
+  type: string
+  default: crud-modal
+install:
+  copy_files:
+  - src: files/templates/cotton/modal_form.html
+    dest: templates/cotton/modal_form.html
+  - src: files/templates/cotton/crud_table.html
+    dest: templates/cotton/crud_table.html
+  - src: files/apps/crud_ui/__init__.py
+    dest: apps/crud_ui/__init__.py
+  - src: files/apps/crud_ui/htmx.py
+    dest: apps/crud_ui/htmx.py
+  hooks_policy: forbidden
+usage:
+  quick_start: Pakai `<c-modal-form>` untuk form tambah/ubah dan `<c-crud-table>` untuk daftar; view memakai `apps.crud_ui.htmx.render_form`.
+  ai_hint: Form modal selalu memakai <c-modal-form> dan view mengembalikan 422 lewat render_form; jangan membuat modal baru.
+design_md:
+  tokens:
+    components:
+      modal-form: <c-modal-form> + HTTP 422 saat tidak valid
+      crud-table: <c-crud-table> dengan pencarian hx-get
+    do:
+    - Kembalikan status 422 untuk form tidak valid
+    dont:
+    - Jangan menutup modal saat validasi gagal

@@ -1,0 +1,50 @@
+schema_version: '1.1'
+namespace: official
+slug: maintenance-page
+version: 1.0.0
+type: ui-copy
+meta:
+  title: Halaman Pemeliharaan
+  summary: Halaman 503 dan middleware yang aktif saat MAINTENANCE_MODE=true; /health/ tetap menjawab.
+  category: Halaman Publik & Legal
+  author: Rahadian Hadi
+  license: MIT
+  tags:
+  - maintenance
+  - middleware
+compatibility:
+  stack: django
+  runtime:
+    python: '>=3.12'
+    django: '>=5.2,<7.0'
+requires:
+- '@official/dasa-ui-base@>=1.0.0'
+parameters:
+- name: brand_name
+  label: Nama Produk
+  type: string
+  default: Aplikasi Saya
+- name: contact_email
+  label: Email Bantuan
+  type: string
+  default: hello@example.com
+install:
+  copy_files:
+  - src: files/apps/maintenance/__init__.py
+    dest: apps/maintenance/__init__.py
+  - src: files/apps/maintenance/middleware.py
+    dest: apps/maintenance/middleware.py
+  - src: files/templates/maintenance.html
+    dest: templates/maintenance.html
+  wiring:
+    middleware:
+    - apps.maintenance.middleware.MaintenanceMiddleware
+  env_contract:
+  - key: MAINTENANCE_MODE
+    description: true untuk menampilkan halaman pemeliharaan
+    required: false
+    example: 'false'
+  hooks_policy: forbidden
+usage:
+  quick_start: Set `MAINTENANCE_MODE=true` di `.env` lalu muat ulang aplikasi untuk menampilkan halaman; hapus untuk membuka kembali.
+  ai_hint: Mode pemeliharaan dikendalikan env MAINTENANCE_MODE lewat apps.maintenance.middleware; jangan membuat pengecekan manual di setiap view.

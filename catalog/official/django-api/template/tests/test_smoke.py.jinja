@@ -1,0 +1,19 @@
+import pytest
+from django.contrib.auth import get_user_model
+from rest_framework.authtoken.models import Token
+
+
+@pytest.mark.django_db
+def test_health_requires_token_and_uses_envelope(client):
+    denied = client.get("/api/v1/health/")
+    assert denied.status_code == 401 and denied.json()["status"] == "error"
+    user = get_user_model().objects.create_user("tester", password="x" * 12)
+    token = Token.objects.create(user=user)
+    ok = client.get("/api/v1/health/", HTTP_AUTHORIZATION=f"Token {token.key}")
+    assert ok.status_code == 200 and ok.json() == {"status": "ok", "data": {"service": "up"}}
+
+
+@pytest.mark.django_db
+def test_public_health_endpoint_reports_ok(client):
+    res = client.get("/health/")
+    assert res.status_code == 200 and res.json() == {"status": "ok"}

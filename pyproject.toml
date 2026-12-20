@@ -1,0 +1,62 @@
+[project]
+name = "radian-kit"
+version = "0.1.0"
+description = "Komposer proyek & siklus hidup komponen lokal-first (Copier, Copy-Own, isolated registry wiring)."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Rahadian Hadi" }]
+dependencies = [
+    "typer>=0.12",
+    "rich>=13.7",
+    "pydantic>=2.7",
+    "copier>=9.3",
+    "pyyaml>=6.0",
+    "tomli-w>=1.0",
+]
+
+[project.scripts]
+radian-kit = "radian_kit.cli.main:app"
+kit = "radian_kit.cli.main:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2",
+    "pytest-cov>=5.0",
+    "pytest-xdist>=3.6",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/radian_kit"]
+
+# Katalog @official ikut di wheel (di dalam paket) agar `kit init --preset django` jalan dari PyPI tanpa repo.
+[tool.hatch.build.targets.wheel.force-include]
+"catalog/official" = "radian_kit/_catalog/official"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/catalog", "/tests", "/schemas", "/README.md", "/LICENSE", "/CHANGELOG.md", "/pyproject.toml"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests", "schemas"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# schemas/models.py hanya re-export dari radian_kit.core.schemas.
+"schemas/models.py" = ["F401", "F403"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests/core"]
+addopts = "-ra --strict-markers --cov=radian_kit --cov-report=term-missing"
+markers = [
+    "e2e: uji end-to-end (dijalankan terpisah lewat `pytest -m e2e`)",
+]

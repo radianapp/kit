@@ -1,0 +1,27 @@
+schema_version: "1.1"
+namespace: official
+slug: django-api
+version: 1.0.0
+type: template
+
+meta:
+  title: Layanan API (DRF)
+  summary: Layanan API Django REST Framework dengan envelope respons standar, token auth, throttling, dan OpenAPI.
+  category: Template Utama
+  author: Rahadian Hadi
+  license: MIT
+  tags: [django, drf, openapi, uv]
+
+compatibility:
+  stack: django
+  runtime:
+    python: ">=3.12"
+    django: ">=6.1,<6.3"
+
+install:
+  copier_source: ./template
+  hooks_policy: forbidden
+
+usage:
+  quick_start: Salin `.env.sample` ke `.env`, jalankan `uv sync`, `uv run python manage.py migrate`, buat token lewat admin, lalu buka /api/docs/. Tambah komponen dengan `radian-kit add`.
+  ai_hint: Semua respons memakai envelope apps/api/responses.py; jangan menyunting config/kit_apps.py, kit_urls.py, dan kit_middleware.py; pasang komponen lewat radian-kit (plan_project lalu apply_project).

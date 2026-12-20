@@ -1,0 +1,26 @@
+[project]
+name = "{{ project_slug }}"
+version = "0.1.0"
+description = "{{ project_name }}"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=6.1,<6.3",
+    "django-environ>=0.12",
+{% if database == "postgresql" %}    "psycopg[binary]>=3.2",
+{% endif %}{% if use_docker %}    "gunicorn>=22",
+{% endif %}]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2",
+    "pytest-django>=4.8",
+    "ruff>=0.6",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"

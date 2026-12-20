@@ -1,0 +1,7 @@
+{# Bilah cari HTMX: kirim GET dengan jeda, hasil menggantikan target. #}
+<form class="search-bar" role="search" hx-get="{{ action }}" hx-target="{{ target }}"
+      hx-trigger="input changed delay:[[ debounce_ms ]]ms from:find input, submit" hx-push-url="true">
+  <input class="field__input" type="search" name="[[ param_name ]]" value="{{ value }}"
+         placeholder="{{ placeholder }}" aria-label="{{ placeholder }}" autocomplete="off">
+  {{ slot }}
+</form>

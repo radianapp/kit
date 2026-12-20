@@ -1,0 +1,39 @@
+schema_version: '1.1'
+namespace: official
+slug: fastapi-items-example
+version: 1.0.0
+type: package
+meta:
+  title: Contoh CRUD Barang (FastAPI)
+  summary: Router CRUD /api/v1/items in-memory beserta hook lifespan; contoh pola router + lifespan.
+  category: Fitur Inti Backend
+  author: Rahadian Hadi
+  license: MIT
+  tags:
+  - fastapi
+  - router
+  - example
+compatibility:
+  stack: fastapi
+  runtime:
+    python: '>=3.12'
+    fastapi: '>=0.115,<1.0'
+install:
+  copy_files:
+  - src: files/app/kit/items/__init__.py
+    dest: app/kit/items/__init__.py
+  - src: files/app/kit/items/router.py
+    dest: app/kit/items/router.py
+  - src: files/app/kit/items/startup.py
+    dest: app/kit/items/startup.py
+  wiring:
+    routers:
+    - module: app.kit.items.router
+      symbol: router
+      prefix: /api/v1/items
+    lifespan_hooks:
+    - app.kit.items.startup.init_items
+  hooks_policy: forbidden
+usage:
+  quick_start: 'Buka `/docs`: rute `/api/v1/items` (GET, POST, GET/{id}, DELETE/{id}) aktif; ganti penyimpanan in-memory dengan basis data.'
+  ai_hint: 'Contoh pola komponen FastAPI: router di app/kit/items/router.py dan hook lifespan init_items; salin polanya untuk fitur baru.'

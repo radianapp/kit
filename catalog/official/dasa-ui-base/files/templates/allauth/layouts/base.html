@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% comment %}
+Tata letak halaman akun django-allauth (masuk, daftar, lupa sandi) memakai base.html Dasa UI.
+Halaman allauth mengisi block head_title/content/extra_head/extra_body; berkas ini meneruskannya ke base.html.
+Tidak berpengaruh bila django-allauth tidak terpasang.
+{% endcomment %}
+{% block title %}{% block head_title %}{% endblock %} · [[ brand_name ]]{% endblock %}
+{% block head %}{% block extra_head %}{% endblock %}{% endblock %}
+{% block body %}
+<main class="container auth-page">
+  <p class="auth-brand"><a href="/">[[ brand_name ]]</a></p>
+  <section class="card auth-card">
+    {% if messages %}
+    <ul class="auth-messages">{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}{% block extra_body %}{% endblock %}{% endblock %}

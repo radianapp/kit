@@ -1,0 +1,56 @@
+schema_version: '1.1'
+namespace: official
+slug: landing-legal-pages
+version: 1.0.0
+type: ui-copy
+meta:
+  title: Halaman Landing & Legal
+  summary: Bundel halaman utama, Tentang Kami, Syarat & Ketentuan, dan Kebijakan Privasi siap sunting.
+  category: Halaman Publik & Legal
+  author: Rahadian Hadi
+  license: MIT
+  tags:
+  - dasa-ui
+  - public-pages
+compatibility:
+  stack: django
+  runtime:
+    python: '>=3.12'
+    django: '>=5.2,<7.0'
+requires:
+- '@official/dasa-ui-base@>=1.0.0'
+parameters:
+- name: brand_name
+  label: Nama Produk / Perusahaan
+  type: string
+  required: true
+  default: Nama Aplikasi
+- name: contact_email
+  label: Email Kontak Legal
+  type: string
+  required: true
+  default: hello@example.com
+install:
+  copy_files:
+  - src: files/apps/pages/__init__.py
+    dest: apps/pages/__init__.py
+  - src: files/apps/pages/views.py
+    dest: apps/pages/views.py
+  - src: files/apps/pages/urls.py
+    dest: apps/pages/urls.py
+  - src: files/templates/pages/landing.html
+    dest: templates/pages/landing.html
+  - src: files/templates/pages/about.html
+    dest: templates/pages/about.html
+  - src: files/templates/pages/terms.html
+    dest: templates/pages/terms.html
+  - src: files/templates/pages/privacy.html
+    dest: templates/pages/privacy.html
+  wiring:
+    url_includes:
+    - prefix: ''
+      module: apps.pages.urls
+  hooks_policy: forbidden
+usage:
+  quick_start: Sunting teks di `templates/pages/`; rute `/`, `/about/`, `/terms/`, `/privacy/` otomatis aktif. Teks legal HARUS ditinjau penasihat hukum.
+  ai_hint: Halaman publik dan legal ada di templates/pages/ dengan rute di apps/pages/urls.py; ubah teks di sana tanpa membuat app halaman baru.

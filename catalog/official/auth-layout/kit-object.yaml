@@ -1,0 +1,47 @@
+schema_version: '1.1'
+namespace: official
+slug: auth-layout
+version: 1.0.0
+type: ui-copy
+meta:
+  title: Layout Halaman Autentikasi
+  summary: Layout kartu di tengah layar untuk halaman masuk, daftar, dan reset kata sandi.
+  category: Fondasi UI & Layout
+  author: Rahadian Hadi
+  license: MIT
+  tags:
+  - cotton
+  - dasa-ui
+  - auth
+compatibility:
+  stack: django
+  runtime:
+    python: '>=3.12'
+    django: '>=5.2,<7.0'
+requires:
+- '@official/dasa-ui-base@>=1.0.0'
+parameters:
+- name: brand_name
+  label: Nama Produk
+  type: string
+  default: Aplikasi Saya
+- name: card_width
+  label: Lebar Maksimum Kartu
+  type: string
+  default: 420px
+install:
+  copy_files:
+  - src: files/templates/cotton/auth/layout.html
+    dest: templates/cotton/auth/layout.html
+  - src: files/static/css/auth-layout.css
+    dest: static/css/auth-layout.css
+  hooks_policy: forbidden
+usage:
+  quick_start: Bungkus formulir masuk/daftar dengan `<c-auth.layout>`; berkas CSS-nya otomatis disertakan.
+  ai_hint: Halaman autentikasi memakai <c-auth.layout>; jangan membuat layout kartu login sendiri.
+design_md:
+  tokens:
+    components:
+      auth-layout: <c-auth.layout> membungkus formulir autentikasi dalam kartu tengah
+    do:
+    - Bungkus halaman masuk dan daftar dengan <c-auth.layout>

@@ -1,0 +1,12 @@
+{# Modal form HTMX: tampilkan galat validasi (HTTP 422) tanpa menutup modal. #}
+<div class="modal-backdrop" id="[[ modal_id ]]" role="dialog" aria-modal="true">
+  <form class="modal" hx-post="{{ action }}" hx-target="#[[ modal_id ]]" hx-swap="outerHTML">
+    {% csrf_token %}
+    <h2>{{ title }}</h2>
+    {{ slot }}
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
+      <button type="button" class="btn" onclick="document.getElementById('[[ modal_id ]]').remove()">Batal</button>
+      <button type="submit" class="btn btn--primary">Simpan</button>
+    </div>
+  </form>
+</div>

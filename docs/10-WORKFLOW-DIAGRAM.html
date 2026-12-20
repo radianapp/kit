@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagram Alur Interaktif — radian-kit</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f6;
+      --border: #d5dce6;
+      --text: #141923;
+      --text-muted: #526075;
+      --accent: #2563eb;
+      --accent-soft: #e8f0fe;
+      --ai-bg: #f3e8ff;
+      --ai-border: #7c3aed;
+      --ai-text: #5b21b6;
+      --det-bg: #ffffff;
+      --det-border: #334155;
+      --user-bg: #ecfdf5;
+      --user-border: #059669;
+      --user-text: #065f46;
+      --store-bg: #fffbeb;
+      --store-border: #d97706;
+      --store-text: #92400e;
+      --zone-1: rgba(37, 99, 235, 0.045);
+      --zone-2: rgba(5, 150, 105, 0.045);
+      --zone-3: rgba(100, 116, 139, 0.06);
+      --zone-4: rgba(124, 58, 237, 0.045);
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0f131a;
+      --surface: #171d27;
+      --surface-alt: #1f2735;
+      --border: #2e3a4e;
+      --text: #e6ecf5;
+      --text-muted: #9aa8be;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --ai-bg: #26183b;
+      --ai-border: #a78bfa;
+      --ai-text: #ddd6fe;
+      --det-bg: #1b2330;
+      --det-border: #64748b;
+      --user-bg: #0f2922;
+      --user-border: #34d399;
+      --user-text: #a7f3d0;
+      --store-bg: #2c2110;
+      --store-border: #fbbf24;
+      --store-text: #fde68a;
+      --zone-1: rgba(96, 165, 250, 0.07);
+      --zone-2: rgba(52, 211, 153, 0.07);
+      --zone-3: rgba(148, 163, 184, 0.08);
+      --zone-4: rgba(167, 139, 250, 0.07);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover { border-color: var(--accent); }
+    .btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 10px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      align-items: center;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 18px;
+      height: 12px;
+      border-radius: 4px;
+    }
+    .swatch.user { background: var(--user-bg); border: 2px solid var(--user-border); border-radius: 999px; }
+    .swatch.det { background: var(--det-bg); border: 2px solid var(--det-border); }
+    .swatch.ai { background: var(--ai-bg); border: 2px dashed var(--ai-border); }
+    .swatch.store { background: var(--store-bg); border: 2px double var(--store-border); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 20px;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 24px 36px;
+      align-items: start;
+    }
+
+    .diagram-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      overflow-x: auto;
+    }
+
+    .diagram-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+
+    svg.flow-svg {
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+      display: block;
+    }
+
+    .zone-box {
+      stroke: var(--border);
+      stroke-width: 1;
+      stroke-dasharray: 4 4;
+      rx: 14;
+    }
+
+    .zone-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      fill: var(--text-muted);
+    }
+
+    .flow-edge {
+      fill: none;
+      stroke: var(--text-muted);
+      stroke-width: 1.8;
+      stroke-dasharray: 6 5;
+      animation: dashFlow 22s linear infinite;
+    }
+
+    .flow-edge.ai-edge {
+      stroke: var(--ai-border);
+      stroke-dasharray: 4 4;
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -220; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flow-edge { animation: none; }
+    }
+
+    .node-group {
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .node-group:focus { outline: none; }
+    .node-group:focus .node-shape,
+    .node-group.selected .node-shape {
+      stroke-width: 3;
+      filter: drop-shadow(0 0 0.35rem rgba(37, 99, 235, 0.35));
+    }
+
+    .node-group.dimmed { opacity: 0.28; }
+
+    .node-shape.type-user { fill: var(--user-bg); stroke: var(--user-border); stroke-width: 1.8; }
+    .node-shape.type-det { fill: var(--det-bg); stroke: var(--det-border); stroke-width: 1.8; }
+    .node-shape.type-ai { fill: var(--ai-bg); stroke: var(--ai-border); stroke-width: 1.8; stroke-dasharray: 5 3; }
+    .node-shape.type-store { fill: var(--store-bg); stroke: var(--store-border); stroke-width: 2; }
+
+    .node-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      fill: var(--text);
+    }
+    .node-sub {
+      font-size: 10.5px;
+      fill: var(--text-muted);
+    }
+    .node-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+    .badge-user { fill: var(--user-text); }
+    .badge-det { fill: var(--text-muted); }
+    .badge-ai { fill: var(--ai-text); }
+    .badge-store { fill: var(--store-text); }
+
+    .inspector {
+      position: sticky;
+      top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+    }
+
+    .inspector-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .pill.ai { background: var(--ai-bg); color: var(--ai-text); border-color: var(--ai-border); }
+    .pill.user { background: var(--user-bg); color: var(--user-text); border-color: var(--user-border); }
+    .pill.store { background: var(--store-bg); color: var(--store-text); border-color: var(--store-border); }
+    .pill.phase { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+
+    .inspector h2 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      line-height: 1.3;
+    }
+
+    .inspector p.desc {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .detail-block {
+      border-top: 1px solid var(--border);
+      padding: 10px 0;
+      font-size: 0.85rem;
+    }
+
+    .detail-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .detail-block ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .detail-block li { margin-bottom: 3px; }
+
+    details.tech-disclosure {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      background: var(--surface-alt);
+      font-size: 0.82rem;
+    }
+
+    details.tech-disclosure summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    details.tech-disclosure p {
+      margin: 8px 0 0;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .inspector { position: static; }
+      header { padding: 14px 16px; }
+      .legend-bar { padding: 10px 16px; }
+    }
+
+    @media print {
+      header .toolbar, .diagram-hint { display: none; }
+      .layout { grid-template-columns: 1fr; }
+      .inspector { position: static; box-shadow: none; }
+      .diagram-card { box-shadow: none; overflow: visible; }
+      .flow-edge { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>radian-kit — Diagram Alur Sistem Interaktif</h1>
+      <p>Visual Project Composer &amp; Lifecycle Manager (Deterministik + AI Co-Pilot)</p>
+    </div>
+    <div class="toolbar">
+      <button class="btn active" data-phase="all" type="button">Semua Fase</button>
+      <button class="btn" data-phase="v0.1" type="button">v0.1 MVP</button>
+      <button class="btn" data-phase="v0.2" type="button">v0.2 Lifecycle</button>
+      <button class="btn" data-phase="v0.3" type="button">v0.3 AI Harvest</button>
+      <button class="btn" id="themeToggle" type="button">Mode Gelap</button>
+      <button class="btn" id="printBtn" type="button">Cetak</button>
+    </div>
+  </header>
+
+  <div class="legend-bar" aria-label="Legenda Aktor">
+    <strong>Legenda Aktor:</strong>
+    <span class="legend-item"><span class="swatch user"></span> Pengguna &amp; UI Sederhana (Pil)</span>
+    <span class="legend-item"><span class="swatch det"></span> Mesin Deterministik [D] (Garis Solid)</span>
+    <span class="legend-item"><span class="swatch ai"></span> Layer AI / MCP [AI] (Garis Putus)</span>
+    <span class="legend-item"><span class="swatch store"></span> Penyimpanan &amp; File Proyek [S] (Border Ganda)</span>
+  </div>
+
+  <main class="layout">
+    <section class="diagram-card" aria-label="Diagram Alur Sistem">
+      <p class="diagram-hint">Klik salah satu kotak pada diagram untuk melihat penjelasan bahasa sederhana, input, output, keputusan terkait, dan detail teknisnya.</p>
+
+      <svg class="flow-svg" viewBox="0 0 880 650" role="img" aria-label="Alur kerja radian-kit dari katalog workspace hingga siklus hidup proyek target">
+        <defs>
+          <marker id="arrow-det" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+          <marker id="arrow-ai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+
+        <!-- ZONA 1 -->
+        <rect class="zone-box" x="14" y="14" width="852" height="122" fill="var(--zone-1)" />
+        <text class="zone-label" x="28" y="34">Zona 1 — Multi-Workspace &amp; Katalog Objek</text>
+
+        <!-- ZONA 2 -->
+        <rect class="zone-box" x="14" y="152" width="852" height="132" fill="var(--zone-2)" />
+        <text class="zone-label" x="28" y="172">Zona 2 — Visual Composer, CLI &amp; AI Co-Pilot</text>
+
+        <!-- ZONA 3 -->
+        <rect class="zone-box" x="14" y="300" width="852" height="142" fill="var(--zone-3)" />
+        <text class="zone-label" x="28" y="320">Zona 3 — Mesin Eksekusi Deterministik &amp; Keamanan</text>
+
+        <!-- ZONA 4 -->
+        <rect class="zone-box" x="14" y="458" width="852" height="176" fill="var(--zone-4)" />
+        <text class="zone-label" x="28" y="478">Zona 4 — Proyek Target, Siklus Hidup &amp; Loop Balik (Harvest)</text>
+
+        <!-- EDGES -->
+        <g style="color: var(--text-muted);">
+          <!-- Z1 -> Z2 -->
+          <path class="flow-edge" d="M 270 86 L 330 86" marker-end="url(#arrow-det)" />
+          <path class="flow-edge" d="M 550 86 L 610 86" marker-end="url(#arrow-det)" />
+          <path class="flow-edge" d="M 440 118 L 440 162 L 150 162 L 150 192" marker-end="url(#arrow-det)" />
+          <path class="flow-edge" d="M 440 162 L 440 192" marker-end="url(#arrow-det)" />
+          <!-- Z2 horizontal -->
+          <path class="flow-edge" d="M 268 228 L 322 228" marker-end="url(#arrow-det)" />
+          <path class="flow-edge ai-edge" d="M 612 228 L 558 228" marker-end="url(#arrow-ai)" />
+          <!-- Z2 -> Z3 -->
+          <path class="flow-edge" d="M 440 264 L 440 310 L 146 310 L 146 340" marker-end="url(#arrow-det)" />
+          <!-- Z3 horizontal -->
+          <path class="flow-edge" d="M 256 382 L 310 382" marker-end="url(#arrow-det)" />
+          <path class="flow-edge" d="M 540 382 L 594 382" marker-end="url(#arrow-det)" />
+          <!-- Z3 -> Z4 -->
+          <path class="flow-edge" d="M 716 424 L 716 470 L 156 470 L 156 502" marker-end="url(#arrow-det)" />
+          <!-- Z4 horizontal -->
+          <path class="flow-edge" d="M 272 544 L 320 544" marker-end="url(#arrow-det)" />
+          <path class="flow-edge" d="M 526 544 L 574 544" marker-end="url(#arrow-det)" />
+          <!-- Return Loop: Harvest AI back to Z1 -->
+          <path class="flow-edge ai-edge" d="M 716 502 L 716 488 L 844 488 L 844 86 L 832 86" marker-end="url(#arrow-ai)" />
+        </g>
+
+        <!-- NODES ZONA 1 -->
+        <g class="node-group selected" data-id="workspaces" data-phase="v0.1" tabindex="0" role="button" aria-label="Multi-Workspace Sumber">
+          <rect class="node-shape type-store" x="34" y="52" width="236" height="66" rx="10" />
+          <text class="node-badge badge-store" x="48" y="70">[S] v0.1 · Sumber Kit</text>
+          <text class="node-title" x="48" y="89">Multi-Workspace Katalog</text>
+          <text class="node-sub" x="48" y="106">Milik Saya · Resmi · Komunitas</text>
+        </g>
+
+        <g class="node-group" data-id="manifest" data-phase="v0.1" tabindex="0" role="button" aria-label="Kontrak Manifest Objek">
+          <rect class="node-shape type-det" x="330" y="52" width="220" height="66" rx="10" />
+          <text class="node-badge badge-det" x="344" y="70">[D] v0.1 · Deklaratif</text>
+          <text class="node-title" x="344" y="89">Kontrak &amp; Indeks Objek</text>
+          <text class="node-sub" x="344" y="106">Template, App, UI, Command</text>
+        </g>
+
+        <g class="node-group" data-id="validator" data-phase="v0.2" tabindex="0" role="button" aria-label="Kit Validator dan Sandbox">
+          <rect class="node-shape type-det" x="610" y="52" width="222" height="66" rx="10" />
+          <text class="node-badge badge-det" x="624" y="70">[D] v0.2 · Komunitas</text>
+          <text class="node-title" x="624" y="89">Kit Validator &amp; Sandbox</text>
+          <text class="node-sub" x="624" y="106">Uji kelayakan &amp; keamanan kit</text>
+        </g>
+
+        <!-- NODES ZONA 2 -->
+        <g class="node-group" data-id="visual-ui" data-phase="v0.1" tabindex="0" role="button" aria-label="Visual Board dan Canvas">
+          <rect class="node-shape type-user" x="34" y="192" width="234" height="72" rx="34" />
+          <text class="node-badge badge-user" x="56" y="212">UI · v0.1 + v0.3</text>
+          <text class="node-title" x="56" y="231">Visual Board &amp; Canvas</text>
+          <text class="node-sub" x="56" y="248">Drag kartu, Preset 1-klik</text>
+        </g>
+
+        <g class="node-group" data-id="recipe-cli" data-phase="v0.1" tabindex="0" role="button" aria-label="Resep Proyek dan CLI">
+          <rect class="node-shape type-det" x="322" y="192" width="236" height="72" rx="10" />
+          <text class="node-badge badge-det" x="336" y="212">[D] v0.1 · Sinkron 2-Arah</text>
+          <text class="node-title" x="336" y="231">Resep Proyek &amp; CLI</text>
+          <text class="node-sub" x="336" y="248">kit.yaml ↔ perintah CLI</text>
+        </g>
+
+        <g class="node-group" data-id="ai-copilot" data-phase="v0.1" tabindex="0" role="button" aria-label="AI Co-Pilot dan MCP Server">
+          <rect class="node-shape type-ai" x="612" y="192" width="220" height="72" rx="10" />
+          <text class="node-badge badge-ai" x="626" y="212">[AI] v0.1 · MCP + Skills</text>
+          <text class="node-title" x="626" y="231">AI Co-Pilot &amp; MCP Lokal</text>
+          <text class="node-sub" x="626" y="248">Rekomendasi &amp; integrasi agent</text>
+        </g>
+
+        <!-- NODES ZONA 3 -->
+        <g class="node-group" data-id="resolver" data-phase="v0.1" tabindex="0" role="button" aria-label="Dependency dan Conflict Resolver">
+          <rect class="node-shape type-det" x="34" y="340" width="222" height="84" rx="10" />
+          <text class="node-badge badge-det" x="48" y="360">[D] v0.1 · Pra-Terapkan</text>
+          <text class="node-title" x="48" y="380">Cek Kecocokan &amp; Konflik</text>
+          <text class="node-sub" x="48" y="398">Dependensi, versi stack, izin</text>
+        </g>
+
+        <g class="node-group" data-id="preview-apply" data-phase="v0.1" tabindex="0" role="button" aria-label="Dry-Run Preview dan Eksekusi">
+          <rect class="node-shape type-det" x="310" y="340" width="230" height="84" rx="10" />
+          <text class="node-badge badge-det" x="324" y="360">[D] v0.1 · Transparan</text>
+          <text class="node-title" x="324" y="380">Preview Perubahan &amp; Pasang</text>
+          <text class="node-sub" x="324" y="398">Copier, uv add, salin UI, registry</text>
+        </g>
+
+        <g class="node-group" data-id="lock-audit" data-phase="v0.1" tabindex="0" role="button" aria-label="Lockfile dan Audit Trail">
+          <rect class="node-shape type-store" x="594" y="340" width="238" height="84" rx="10" />
+          <text class="node-badge badge-store" x="608" y="360">[S] v0.1 · Jejak Audit</text>
+          <text class="node-title" x="608" y="380">Lockfile &amp; Catatan Audit</text>
+          <text class="node-sub" x="608" y="398">kit.lock.toml + SHA-256 + SQLite</text>
+        </g>
+
+        <!-- NODES ZONA 4 -->
+        <g class="node-group" data-id="target-project" data-phase="v0.1" tabindex="0" role="button" aria-label="Proyek Target dan Verifikasi">
+          <rect class="node-shape type-store" x="34" y="502" width="238" height="84" rx="10" />
+          <text class="node-badge badge-store" x="48" y="522">[S] v0.1 · Proyek Aktif</text>
+          <text class="node-title" x="48" y="542">Proyek Target &amp; Periksa</text>
+          <text class="node-sub" x="48" y="560">kit_apps.py · kit verify / doctor</text>
+        </g>
+
+        <g class="node-group" data-id="upgrade-rollback" data-phase="v0.2" tabindex="0" role="button" aria-label="Upgrade dan Rollback Aman">
+          <rect class="node-shape type-det" x="320" y="502" width="206" height="84" rx="10" />
+          <text class="node-badge badge-det" x="334" y="522">[D] v0.2 · Lifecycle</text>
+          <text class="node-title" x="334" y="542">Upgrade, Eject, Rollback</text>
+          <text class="node-sub" x="334" y="560">Cek kompatibilitas &amp; Git aman</text>
+        </g>
+
+        <g class="node-group" data-id="harvest-ai" data-phase="v0.3" tabindex="0" role="button" aria-label="AI Vibe Coding dan Auto-Harvest">
+          <rect class="node-shape type-ai" x="574" y="502" width="258" height="84" rx="10" />
+          <text class="node-badge badge-ai" x="588" y="522">[AI] v0.3 · Loop Balik</text>
+          <text class="node-title" x="588" y="542">Auto-Harvest &amp; Laporan AI</text>
+          <text class="node-sub" x="588" y="560">Ekstrak fitur lama → objek kit baru</text>
+        </g>
+      </svg>
+    </section>
+
+    <aside class="inspector" id="inspector" aria-live="polite">
+      <div class="inspector-meta" id="ins-meta"></div>
+      <h2 id="ins-title"></h2>
+      <p class="desc" id="ins-desc"></p>
+
+      <div class="detail-block">
+        <div class="detail-label">Masukan (Input)</div>
+        <ul id="ins-in"></ul>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-label">Keluaran (Output)</div>
+        <ul id="ins-out"></ul>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-label">Keputusan / ADR Terkait</div>
+        <ul id="ins-adr"></ul>
+      </div>
+
+      <details class="tech-disclosure">
+        <summary>Lihat Detail Teknis</summary>
+        <p id="ins-tech"></p>
+      </details>
+    </aside>
+  </main>
+
+  <script>
+    const NODES = {
+      "workspaces": {
+        title: "Multi-Workspace Katalog",
+        actor: "Penyimpanan & Sumber",
+        actorType: "store",
+        phase: "v0.1 MVP",
+        desc: "Memisahkan koleksi objek milik Anda sendiri, paket resmi, dan paket buatan komunitas open-source agar tidak saling bentrok nama maupun versi.",
+        inputs: ["Repo Git lokal atau remote (GitHub/GitLab)", "Pengaturan workspace & tingkat kepercayaan"],
+        outputs: ["Daftar objek ber-namespace (mis. @local/auth, @community/billing)", "Badge kepercayaan visual di UI"],
+        adrs: ["D-04: Isolasi multi-workspace & label kepercayaan komunitas"],
+        tech: "~/.radian-kit/workspaces.toml + SQLite index; setiap objek diidentifikasi dengan namespace/slug@semver."
+      },
+      "manifest": {
+        title: "Kontrak & Indeks Objek",
+        actor: "Mesin Deterministik",
+        actorType: "det",
+        phase: "v0.1 MVP",
+        desc: "Setiap objek (Template Utama, Fitur/App, Halaman UI, Perintah, atau Utilitas) wajib memiliki kartu aturan yang jelas: fungsi, cara pakai, parameter, dan syarat stack.",
+        inputs: ["Berkas kit-object.yaml dari setiap objek di workspace"],
+        outputs: ["Katalog terindeks siap cari di Visual Board, CLI, dan MCP", "Validasi skema parameter & syarat stack"],
+        adrs: ["D-04: Manifest 100% deklaratif secara default (tanpa shell hook otomatis)"],
+        tech: "Validasi skema via Pydantic v2; tipe objek: template | package | ui-copy | command | utility."
+      },
+      "validator": {
+        title: "Kit Validator & Sandbox",
+        actor: "Mesin Deterministik",
+        actorType: "det",
+        phase: "v0.2 Lifecycle",
+        desc: "Menguji kelayakan objek kit sebelum dibagikan ke komunitas—memastikan manifest lengkap, tidak ada rahasia bocor, dan bisa dipasang ke proyek kosong.",
+        inputs: ["Folder objek kit buatan kontributor"],
+        outputs: ["Laporan lulus/gagal validasi & hasil uji pasang sandbox"],
+        adrs: ["D-01: Masuk fase v0.2 untuk ekosistem kontributor open-source", "D-04: Deteksi skrip berbahaya & secret"],
+        tech: "Perintah: radian-kit validate <path> — membuat temporary Django project, install objek, jalankan smoke check."
+      },
+      "visual-ui": {
+        title: "Visual Board & Canvas",
+        actor: "Pengguna & UI Sederhana",
+        actorType: "user",
+        phase: "v0.1 + v0.3",
+        desc: "Jendela aplikasi lokal yang bersih dan menyenangkan. Anda memilih Template Utama, lalu menarik kartu fitur, halaman UI, dan perintah—atau memakai Preset 1-klik.",
+        inputs: ["Katalog objek dari workspace aktif", "Pilihan preset atau drag-and-drop pengguna"],
+        outputs: ["Rancangan visual proyek yang langsung sinkron ke file resep kit.yaml"],
+        adrs: ["D-02: Jalan via uv tool + pywebview / app-mode lokal", "D-06: Progressive Disclosure 2 lapis tanpa jargon berbelit"],
+        tech: "Local HTTP server (127.0.0.1) + pywebview; v0.1 fokus Visual Board & kartu drag-and-drop, v0.3 tambah node-graph penuh."
+      },
+      "recipe-cli": {
+        title: "Resep Proyek & CLI",
+        actor: "Mesin Deterministik",
+        actorType: "det",
+        phase: "v0.1 MVP",
+        desc: "Satu sumber kebenaran rancangan proyek (kit.yaml) yang bisa diubah dari Visual Board, perintah CLI, maupun AI agent dengan hasil identik.",
+        inputs: ["Aksi dari Visual Board, perintah terminal, atau tool call MCP"],
+        outputs: ["Rencana eksekusi terstruktur untuk Resolver & Installer"],
+        adrs: ["D-05: CLI, UI, dan MCP memanggil core service layer yang sama", "D-06: Sinkronisasi 2-arah Canvas ↔ kit.yaml"],
+        tech: "CLI Python (Typer/Click): radian-kit init | add | remove | verify | upgrade | ui | mcp."
+      },
+      "ai-copilot": {
+        title: "AI Co-Pilot & MCP Lokal",
+        actor: "Layer AI / MCP",
+        actorType: "ai",
+        phase: "v0.1 MVP",
+        desc: "Menghubungkan kit ke AI coding agent (Claude Code, Codex, Antigravity, dll.) lewat MCP lokal dan Agent Skills, serta membantu merekomendasikan kombinasi objek dari ide Anda.",
+        inputs: ["Deskripsi kebutuhan pengguna", "Indeks katalog objek & status proyek aktif"],
+        outputs: ["Rekomendasi paket/parameter di Canvas", "Tool calls resmi dari AI agent ke mesin kit", "Sinkronisasi panduan AGENTS.md"],
+        adrs: ["D-05: Hybrid Closed-Loop (MCP + Skills + LLM Connector BYOK/Ollama)"],
+        tech: "MCP stdio/local server (radian-kit mcp) + LLM adapter (Ollama/LiteLLM lokal atau cloud API)."
+      },
+      "resolver": {
+        title: "Cek Kecocokan & Konflik",
+        actor: "Mesin Deterministik",
+        actorType: "det",
+        phase: "v0.1 MVP",
+        desc: "Memastikan semua objek yang dipilih saling cocok sebelum satu file pun disentuh—mendeteksi prasyarat yang kurang, bentrok nama/URL, dan izin keamanan komunitas.",
+        inputs: ["Resep proyek (kit.yaml)", "Lockfile proyek aktif (bila sudah ada)", "Manifest objek"],
+        outputs: ["Daftar dependensi otomatis & peringatan konflik/izin keamanan"],
+        adrs: ["D-04: Pemblokiran konflik & konfirmasi eksplisit objek komunitas"],
+        tech: "Topological dependency resolver + SemVer range checker terhadap Django/Python stack target."
+      },
+      "preview-apply": {
+        title: "Preview Perubahan & Pasang",
+        actor: "Mesin Deterministik",
+        actorType: "det",
+        phase: "v0.1 MVP",
+        desc: "Menampilkan ringkasan perubahan yang ramah dibaca (dan diff kode di panel detail) sebelum memasang template Copier, paket uv, komponen UI, serta registry wiring.",
+        inputs: ["Rencana yang lolos resolver", "Konfirmasi pengguna"],
+        outputs: ["File proyek baru/diperbarui", "Dependensi uv terpasang", "File registry kit_apps.py & kit_urls.py diperbarui"],
+        adrs: ["D-03: Isolasi wiring ke file registry terpisah (tidak menyunting settings.py utama)"],
+        tech: "Dry-run diff generator → Copier copy/update + uv add + copy-own templates/cotton + managed registry writer."
+      },
+      "lock-audit": {
+        title: "Lockfile & Catatan Audit",
+        actor: "Penyimpanan & Jejak Audit",
+        actorType: "store",
+        phase: "v0.1 MVP",
+        desc: "Mencatat secara transparan objek apa saja yang dipasang, dari workspace mana, versi berapa, siapa yang memasang, serta sidik jari (checksum) tiap file salinan.",
+        inputs: ["Hasil eksekusi dari tahap Preview & Pasang"],
+        outputs: ["kit.lock.toml di root proyek target", "Riwayat audit lokal (SQLite) untuk pelacakan & laporan"],
+        adrs: ["D-01: Audit trail & lockfile wajib sejak v0.1"],
+        tech: "SHA-256 per copied file untuk deteksi modifikasi lokal (dirty state) saat verify atau upgrade."
+      },
+      "target-project": {
+        title: "Proyek Target & Periksa",
+        actor: "Penyimpanan & Proyek Aktif",
+        actorType: "store",
+        phase: "v0.1 MVP",
+        desc: "Proyek Django Anda yang siap dijalankan dan dilanjutkan dengan vibe coding. Kapan saja, Anda bisa klik 'Periksa Proyek' untuk mengecek kesesuaian terhadap kit.",
+        inputs: ["Kode proyek target", "kit.lock.toml & kontrak env/wiring"],
+        outputs: ["Status kesehatan proyek (Sesuai / Ada Perubahan Lokal / Butuh Penyesuaian)", "Daftar env var yang belum diisi"],
+        adrs: ["D-03: Verifikasi registry wiring", "D-06: Status bahasa manusia dengan opsi Lihat Detail"],
+        tech: "Perintah: radian-kit verify (cek checksum, env contract, wiring, dan versi paket uv)."
+      },
+      "upgrade-rollback": {
+        title: "Upgrade, Eject, Rollback",
+        actor: "Mesin Deterministik",
+        actorType: "det",
+        phase: "v0.2 Lifecycle",
+        desc: "Memperbarui objek kit ke versi baru setelah cek kompatibilitas. File UI yang sudah Anda ubah manual bisa di-eject agar aman, dan perubahan bisa dibatalkan lewat rollback.",
+        inputs: ["Versi baru objek dari workspace", "Status Git working tree & kit.lock.toml"],
+        outputs: ["Proyek ter-upgrade dengan aman, file ter-eject, atau dikembalikan ke kondisi sebelum ubah"],
+        adrs: ["D-01: Masuk fase v0.2", "D-06: Perlindungan modifikasi lokal (Eject/Pin)"],
+        tech: "Git-aware pre-flight check + snapshot/stash safety + compatibility matrix check sebelum apply."
+      },
+      "harvest-ai": {
+        title: "Auto-Harvest & Laporan AI",
+        actor: "Layer AI / MCP",
+        actorType: "ai",
+        phase: "v0.3 AI Harvest",
+        desc: "Menarik fitur atau komponen bagus dari proyek lama/vibe coding menjadi objek kit baru lengkap dengan draf manifestnya, serta merangkum laporan audit menjadi narasi mudah dibaca.",
+        inputs: ["Folder fitur/halaman di proyek aktif", "Data mentah audit & drift (JSON)"],
+        outputs: ["Draf objek kit baru siap masuk ke Workspace Milik Saya", "Laporan audit & rekomendasi 3-way merge AI"],
+        adrs: ["D-01: Masuk fase v0.3", "D-05: AI membantu generalisasi kode & menyusun manifest, lalu divalidasi secara deterministik"],
+        tech: "AST/dependency scanner + LLM generalizer → output ke workspace lokal → jalankan radian-kit validate."
+      }
+    };
+
+    const inspectorMeta = document.getElementById("ins-meta");
+    const inspectorTitle = document.getElementById("ins-title");
+    const inspectorDesc = document.getElementById("ins-desc");
+    const inspectorIn = document.getElementById("ins-in");
+    const inspectorOut = document.getElementById("ins-out");
+    const inspectorAdr = document.getElementById("ins-adr");
+    const inspectorTech = document.getElementById("ins-tech");
+
+    function renderList(el, items) {
+      el.innerHTML = "";
+      items.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        el.appendChild(li);
+      });
+    }
+
+    function selectNode(id) {
+      const data = NODES[id];
+      if (!data) return;
+      document.querySelectorAll(".node-group").forEach(g => {
+        g.classList.toggle("selected", g.dataset.id === id);
+      });
+      inspectorMeta.innerHTML = "";
+      const actorPill = document.createElement("span");
+      actorPill.className = "pill " + data.actorType;
+      actorPill.textContent = data.actor;
+      const phasePill = document.createElement("span");
+      phasePill.className = "pill phase";
+      phasePill.textContent = data.phase;
+      inspectorMeta.append(actorPill, phasePill);
+
+      inspectorTitle.textContent = data.title;
+      inspectorDesc.textContent = data.desc;
+      renderList(inspectorIn, data.inputs);
+      renderList(inspectorOut, data.outputs);
+      renderList(inspectorAdr, data.adrs);
+      inspectorTech.textContent = data.tech;
+    }
+
+    document.querySelectorAll(".node-group").forEach(group => {
+      group.addEventListener("click", () => selectNode(group.dataset.id));
+      group.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectNode(group.dataset.id);
+        }
+      });
+    });
+
+    // Phase filter
+    document.querySelectorAll(".btn[data-phase]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const phase = btn.dataset.phase;
+        document.querySelectorAll(".btn[data-phase]").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".node-group").forEach(g => {
+          const match = phase === "all" || g.dataset.phase === phase;
+          g.classList.toggle("dimmed", !match);
+        });
+      });
+    });
+
+    // Theme toggle with safe localStorage
+    const themeToggle = document.getElementById("themeToggle");
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeToggle.textContent = theme === "dark" ? "Mode Terang" : "Mode Gelap";
+      try { localStorage.setItem("radian-kit-diagram-theme", theme); } catch (_) {}
+    }
+    try {
+      const saved = localStorage.getItem("radian-kit-diagram-theme");
+      if (saved === "dark" || saved === "light") applyTheme(saved);
+    } catch (_) {}
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    selectNode("workspaces");
+  </script>
+</body>
+</html>

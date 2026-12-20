@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / py${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+      - name: Pasang dependensi
+        run: uv sync --locked
+      - name: Lint (ruff)
+        run: uv run ruff check .
+      - name: Tes unit + integrasi (cakupan Core >= 85%)
+        run: >
+          uv run pytest -o addopts="" -ra --strict-markers -n auto
+          --cov=radian_kit.core --cov-report=term-missing --cov-fail-under=85 -m "not e2e"
+      - name: E2E smoke (katalog @official, backup/restore state.db, skrip)
+        run: uv run pytest -m e2e --no-cov -n auto
+
+  e2e-django:
+    # Proyek hasil rakitan harus benar-benar lolos `manage.py check` dan merender halaman di Django nyata.
+    name: e2e Django nyata (ubuntu)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --locked
+      - name: E2E dengan Django, DRF, drf-spectacular, allauth, auditlog, storages, celery, factory-boy, FastAPI
+        run: >
+          uv run
+          --with "django>=6.1,<6.3"
+          --with "django-environ>=0.12"
+          --with "djangorestframework>=3.15"
+          --with "drf-spectacular>=0.27"
+          --with "django-allauth>=65"
+          --with "django-auditlog>=3"
+          --with "django-storages[s3]>=1.14"
+          --with "celery>=5.4"
+          --with "factory-boy>=3.3"
+          --with "redis>=5"
+          --with "pytest-django>=4.8"
+          --with "fastapi>=0.115"
+          --with "httpx>=0.27"
+          --with "pydantic-settings>=2.4"
+          pytest -m e2e --no-cov -k "real_django or real_fastapi"
+
+  e2e-flutter:
+    # Aplikasi hasil template flutter-app + objek contoh harus lolos `flutter pub get`, `analyze`, dan `test` nyata.
+    name: e2e Flutter nyata (ubuntu)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: uv sync --locked
+      - name: E2E dengan Flutter SDK
+        run: uv run pytest -m e2e --no-cov -k "real_flutter"

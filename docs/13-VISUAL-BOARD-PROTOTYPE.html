@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>radian-kit — Prototipe Visual Board (Dasa UI v3)</title>
+  <style>
+    /* Token Dasa UI v3 — offline-first */
+    :root {
+      --bg: #F8FAFE;
+      --surface: #FFFFFF;
+      --surface-soft: #EEF3FB;
+      --ink: #00092C;
+      --heading: #142B4F;
+      --muted: #4A5A75;
+      --border: #DCE4F0;
+      --blue: #086AD8;
+      --blue-soft: #E6F0FD;
+      --orange: #FF5F00;
+      --orange-hover: #E05200;
+      --green: #0E8A50;
+      --green-soft: #E6F7EE;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --red: #DC2626;
+      --red-soft: #FEE2E2;
+      --shadow: 0 4px 18px rgba(0, 9, 44, 0.06);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #05081C;
+      --surface: #0B1430;
+      --surface-soft: #101C3D;
+      --ink: #F3F6FC;
+      --heading: #FFFFFF;
+      --muted: #A4B1C9;
+      --border: #1E3159;
+      --blue: #378CFF;
+      --blue-soft: #132752;
+      --orange: #FF6E1A;
+      --orange-hover: #FF5F00;
+      --green: #34D399;
+      --green-soft: #0D2D22;
+      --amber: #FBBF24;
+      --amber-soft: #33240C;
+      --red: #F87171;
+      --red-soft: #3B1219;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .logo-badge {
+      background: var(--blue);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 7px 11px;
+      border-radius: 10px;
+      letter-spacing: 0.04em;
+    }
+    .proj-input {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--heading);
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      width: 210px;
+    }
+    .proj-input:hover, .proj-input:focus {
+      background: var(--surface-soft);
+      border-color: var(--border);
+      outline: none;
+    }
+    .status-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .status-chip.warn { background: var(--amber-soft); color: var(--amber); }
+    .status-chip.err { background: var(--red-soft); color: var(--red); }
+
+    .actions-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--blue); }
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-cta {
+      background: var(--orange);
+      color: #fff;
+      border-color: var(--orange);
+      font-weight: 700;
+      padding: 9px 18px;
+    }
+    .btn-cta:hover { background: var(--orange-hover); }
+    .btn-cta:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Preset Strip */
+    .preset-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+    }
+    .preset-label { color: var(--muted); font-weight: 600; margin-right: 4px; }
+    .preset-pill {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-pill:hover, .preset-pill.active {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    /* Main 3-column Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr) 330px;
+      gap: 16px;
+      padding: 16px 20px 88px;
+      flex: 1;
+      max-width: 1480px;
+      width: 100%;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .panel-title {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--heading);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Catalog (Left) */
+    .search-box {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+    .ws-tabs { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 12px; }
+    .ws-tab {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .ws-tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    .catalog-list { display: flex; flex-direction: column; gap: 9px; max-height: 62vh; overflow-y: auto; padding-right: 2px; }
+    .cat-card {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: grab;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .cat-card:hover { border-color: var(--blue); transform: translateY(-1px); }
+    .cat-card:active { cursor: grabbing; }
+    .cat-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .cat-name { font-size: 0.86rem; font-weight: 700; color: var(--heading); }
+    .cat-desc { font-size: 0.78rem; color: var(--muted); margin: 0 0 8px; }
+    .cat-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .b-official { background: var(--blue-soft); color: var(--blue); }
+    .b-local { background: var(--green-soft); color: var(--green); }
+    .b-community { background: var(--amber-soft); color: var(--amber); }
+
+    .btn-mini {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--blue);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-mini:hover { background: var(--blue-soft); }
+    .btn-mini:disabled { color: var(--muted); opacity: 0.6; cursor: default; background: transparent; }
+
+    /* Visual Board (Center) */
+    .alert-banner {
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .alert-banner.warn { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber); }
+    .alert-banner.err { background: var(--red-soft); color: var(--red); border: 1px solid var(--red); }
+
+    .template-slot {
+      background: var(--blue-soft);
+      border: 1.5px solid var(--blue);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .template-slot h3 { margin: 2px 0 0; font-size: 1rem; color: var(--heading); }
+    .template-slot small { color: var(--blue); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.7rem; }
+
+    .zones-grid { display: grid; gap: 12px; }
+    .drop-zone {
+      border: 1.5px dashed var(--border);
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 12px 14px;
+      min-height: 104px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .drop-zone.drag-over {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+    .zone-head {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .board-cards { display: flex; flex-wrap: wrap; gap: 10px; }
+    .board-empty { font-size: 0.82rem; color: var(--muted); padding: 8px 0; }
+
+    .b-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      min-width: 195px;
+      flex: 1 1 200px;
+      max-width: 260px;
+      cursor: pointer;
+      position: relative;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .b-card:hover { border-color: var(--blue); }
+    .b-card.selected { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+    .b-card.conflict { border-color: var(--red); background: var(--red-soft); }
+    .b-card-head { display: flex; justify-content: space-between; align-items: start; gap: 6px; }
+    .b-card-title { font-size: 0.86rem; font-weight: 700; color: var(--heading); }
+    .b-remove {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .b-remove:hover { color: var(--red); }
+    .b-card-meta { margin-top: 6px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+    /* Inspector (Right) */
+    .ins-empty { color: var(--muted); font-size: 0.86rem; padding: 12px 0; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--heading); margin-bottom: 4px; }
+    .field input[type="text"], .field input[type="number"], .field select {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+    }
+    .field .help { font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+
+    details.tech-box {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      padding: 10px 12px;
+    }
+    details.tech-box summary {
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--blue);
+    }
+    pre.code-view {
+      margin: 10px 0 0;
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--ink);
+    }
+
+    /* Sticky Bottom Action Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      z-index: 25;
+      flex-wrap: wrap;
+    }
+    .bottom-summary { font-size: 0.86rem; color: var(--muted); }
+    .bottom-summary strong { color: var(--heading); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 9, 44, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+    .modal h2 { margin: 0 0 6px; font-size: 1.15rem; color: var(--heading); }
+    .modal p.sub { margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); }
+    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-box {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .stat-box b { display: block; font-size: 1.25rem; color: var(--heading); }
+    .stat-box span { font-size: 0.74rem; color: var(--muted); }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      right: 20px;
+      background: var(--heading);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 1080px) {
+      .workspace { grid-template-columns: 1fr; }
+      .catalog-list { max-height: 260px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <span class="logo-badge">KIT</span>
+      <input class="proj-input" id="projectName" type="text" value="Portal Inventaris" aria-label="Nama Proyek" />
+      <span class="status-chip" id="healthChip">Siap Dirakit</span>
+    </div>
+    <div class="actions-group">
+      <button class="btn" id="verifyBtn" type="button">Periksa Proyek</button>
+      <button class="btn" id="themeBtn" type="button">Mode Gelap</button>
+    </div>
+  </header>
+
+  <div class="preset-bar">
+    <span class="preset-label">Mulai Cepat (Preset 1-Klik):</span>
+    <button class="preset-pill active" data-preset="internal" type="button">Aplikasi Internal</button>
+    <button class="preset-pill" data-preset="saas" type="button">SaaS Dasar</button>
+    <button class="preset-pill" data-preset="api" type="button">Layanan API</button>
+    <button class="preset-pill" data-preset="empty" type="button">Kosongkan Papan</button>
+  </div>
+
+  <main class="workspace">
+    <!-- KIRI: KATALOG -->
+    <section class="panel" aria-label="Katalog Objek">
+      <h2 class="panel-title">Katalog Objek <span style="font-size:0.75rem;color:var(--muted)">Drag / + Tambah</span></h2>
+      <input class="search-box" id="searchInput" type="search" placeholder="Cari fitur, halaman UI, perintah..." />
+      <div class="ws-tabs" id="wsTabs">
+        <button class="ws-tab active" data-ws="all" type="button">Semua</button>
+        <button class="ws-tab" data-ws="official" type="button">Resmi</button>
+        <button class="ws-tab" data-ws="local" type="button">Milik Saya</button>
+        <button class="ws-tab" data-ws="community" type="button">Komunitas</button>
+      </div>
+      <div class="catalog-list" id="catalogList"></div>
+    </section>
+
+    <!-- TENGAH: VISUAL BOARD -->
+    <section class="panel" aria-label="Papan Perakitan Proyek">
+      <h2 class="panel-title">Papan Perakitan Proyek <span style="font-size:0.75rem;color:var(--muted)" id="boardCount"></span></h2>
+      <div id="alertsArea"></div>
+
+      <div class="template-slot">
+        <div>
+          <small>Template Utama</small>
+          <h3 id="tplTitle">Web App Django + HTMX</h3>
+          <div style="font-size:0.78rem;color:var(--muted)" id="tplDesc">Fondasi web lengkap dengan PostgreSQL, Docker, &amp; registry terisolasi.</div>
+        </div>
+        <select class="btn" id="tplSelect" aria-label="Pilih Template Utama">
+          <option value="django-web">Web App Django + HTMX</option>
+          <option value="django-api">Layanan API (DRF)</option>
+        </select>
+      </div>
+
+      <div class="zones-grid">
+        <div class="drop-zone" data-zone="package">
+          <div class="zone-head"><span>Fitur Terpasang</span><span id="cnt-package">0</span></div>
+          <div class="board-cards" id="zone-package"></div>
+        </div>
+        <div class="drop-zone" data-zone="ui-copy">
+          <div class="zone-head"><span>Halaman &amp; Komponen UI</span><span id="cnt-ui-copy">0</span></div>
+          <div class="board-cards" id="zone-ui-copy"></div>
+        </div>
+        <div class="drop-zone" data-zone="command">
+          <div class="zone-head"><span>Perintah Kerja &amp; Utilitas</span><span id="cnt-command">0</span></div>
+          <div class="board-cards" id="zone-command"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KANAN: INSPEKTOR & PROGRESSIVE DISCLOSURE -->
+    <aside class="panel" aria-label="Inspektor Kartu">
+      <h2 class="panel-title">Pengaturan Kartu</h2>
+      <div id="inspectorBody"></div>
+
+      <details class="tech-box">
+        <summary>Lihat Detail Teknis (Resep kit.yaml &amp; CLI)</summary>
+        <pre class="code-view" id="yamlPreview"></pre>
+      </details>
+    </aside>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="bottom-summary" id="bottomSummary"></div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="btn-cta" id="previewBtn" type="button">Pratinjau &amp; Terapkan</button>
+    </div>
+  </footer>
+
+  <!-- MODAL PRATINJAU PERUBAHAN -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h2 id="modalTitle">Pratinjau Perubahan Proyek</h2>
+      <p class="sub">Tidak ada satu pun file yang ditulis sebelum Anda menekan <strong>Terapkan Sekarang</strong>. Konfigurasi utama proyek Anda tetap aman.</p>
+
+      <div class="summary-grid" id="modalStats"></div>
+      <div id="communityConsentArea"></div>
+
+      <details class="tech-box" open>
+        <summary>Lihat Detail Kode (File &amp; Registry Terisolasi)</summary>
+        <pre class="code-view" id="diffPreview"></pre>
+      </details>
+
+      <div class="modal-footer">
+        <button class="btn" id="closeModalBtn" type="button">Batal</button>
+        <button class="btn-cta" id="applyNowBtn" type="button">Terapkan Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const TEMPLATES = {
+      "django-web": {
+        ref: "@official/django-web@1.0.0",
+        title: "Web App Django + HTMX",
+        desc: "Fondasi web lengkap dengan PostgreSQL, Docker, & registry terisolasi."
+      },
+      "django-api": {
+        ref: "@official/django-api@1.0.0",
+        title: "Layanan API (DRF)",
+        desc: "Fondasi backend API ringan dengan OpenAPI, token auth, & registry terisolasi."
+      }
+    };
+
+    const CATALOG = [
+      {
+        id: "auth-official",
+        ref: "@official/auth-rbac@1.1.0",
+        title: "Autentikasi & Peran",
+        summary: "Login, daftar, reset sandi, dan hak akses pengguna siap pakai.",
+        type: "package",
+        ws: "official",
+        wsLabel: "Resmi",
+        requires: [],
+        conflicts: ["auth-community"],
+        wiringApp: "kit_auth",
+        wiringUrl: "auth/:kit_auth.urls",
+        params: [
+          { key: "allow_signup", label: "Izinkan Pendaftaran Mandiri", type: "bool", value: true }
+        ]
+      },
+      {
+        id: "audit-log",
+        ref: "@official/audit-log@1.2.0",
+        title: "Catatan Audit Aktivitas",
+        summary: "Merekam siapa mengubah data apa secara otomatis beserta tanggalnya.",
+        type: "package",
+        ws: "official",
+        wsLabel: "Resmi",
+        requires: ["auth-official"],
+        conflicts: [],
+        wiringApp: "kit_audit",
+        wiringUrl: "audit/:kit_audit.urls",
+        params: [
+          { key: "retention_days", label: "Masa Simpan Log (Hari)", type: "number", value: 365 }
+        ]
+      },
+      {
+        id: "dasa-ui-base",
+        ref: "@official/dasa-ui-base@1.0.0",
+        title: "Fondasi Dasa UI v3",
+        summary: "Tema terang/gelap, tipografi, tombol, dan layout dasar siap pakai.",
+        type: "ui-copy",
+        ws: "official",
+        wsLabel: "Resmi",
+        requires: [],
+        conflicts: [],
+        files: ["templates/base.html", "static/css/dasa-ui-v3.css"],
+        params: [
+          { key: "default_theme", label: "Tema Awal", type: "select", options: ["light", "dark"], value: "light" }
+        ]
+      },
+      {
+        id: "modal-crud",
+        ref: "@official/modal-crud-htmx@1.0.0",
+        title: "Modal Form & Tabel CRUD",
+        summary: "Tabel data dengan pencarian langsung dan modal tambah/ubah tanpa reload.",
+        type: "ui-copy",
+        ws: "official",
+        wsLabel: "Resmi",
+        requires: ["dasa-ui-base"],
+        conflicts: [],
+        files: ["templates/cotton/modal_form.html", "templates/partials/crud_table.html"],
+        params: [
+          { key: "app_name", label: "Nama Modul Tujuan", type: "text", value: "inventory" },
+          { key: "enable_search", label: "Aktifkan Pencarian Langsung", type: "bool", value: true }
+        ]
+      },
+      {
+        id: "just-commands",
+        ref: "@local/just-commands@1.0.0",
+        title: "Perintah Kerja Harian",
+        summary: "Jalan pintas 1 kata untuk jalankan server, tes, dan cek kerapian kode.",
+        type: "command",
+        ws: "local",
+        wsLabel: "Milik Saya",
+        requires: [],
+        conflicts: [],
+        files: ["Justfile"],
+        params: []
+      },
+      {
+        id: "auth-community",
+        ref: "@community-x/magic-auth@0.9.0",
+        title: "Login Tautan Email (Komunitas)",
+        summary: "Login tanpa kata sandi memakai tautan sekali klik dari kontributor komunitas.",
+        type: "package",
+        ws: "community",
+        wsLabel: "Komunitas",
+        requires: [],
+        conflicts: ["auth-official"],
+        wiringApp: "magic_auth",
+        wiringUrl: "auth/:magic_auth.urls",
+        params: [
+          { key: "link_ttl_min", label: "Masa Berlaku Tautan (Menit)", type: "number", value: 15 }
+        ]
+      }
+    ];
+
+    const PRESETS = {
+      internal: { template: "django-web", items: ["auth-official", "audit-log", "dasa-ui-base", "modal-crud", "just-commands"] },
+      saas: { template: "django-web", items: ["auth-official", "dasa-ui-base", "modal-crud"] },
+      api: { template: "django-api", items: ["auth-official", "audit-log", "just-commands"] },
+      empty: { template: "django-web", items: [] }
+    };
+
+    const state = {
+      projectName: "Portal Inventaris",
+      template: "django-web",
+      wsFilter: "all",
+      search: "",
+      installed: [],
+      paramValues: {},
+      selectedId: null,
+      appliedOnce: false
+    };
+
+    function byId(id) { return CATALOG.find(c => c.id === id); }
+
+    function initParams() {
+      CATALOG.forEach(item => {
+        state.paramValues[item.id] = {};
+        item.params.forEach(p => { state.paramValues[item.id][p.key] = p.value; });
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function checkIssues() {
+      const missing = [];
+      const conflicts = [];
+      state.installed.forEach(id => {
+        const obj = byId(id);
+        obj.requires.forEach(reqId => {
+          if (!state.installed.includes(reqId)) {
+            missing.push({ from: obj, req: byId(reqId) });
+          }
+        });
+        obj.conflicts.forEach(cId => {
+          if (state.installed.includes(cId) && id < cId) {
+            conflicts.push([obj, byId(cId)]);
+          }
+        });
+      });
+      return { missing, conflicts };
+    }
+
+    function addObject(id) {
+      if (state.installed.includes(id)) return;
+      state.installed.push(id);
+      state.selectedId = id;
+      renderAll();
+      showToast(`"${byId(id).title}" ditambahkan ke papan`);
+    }
+
+    function removeObject(id) {
+      state.installed = state.installed.filter(x => x !== id);
+      if (state.selectedId === id) state.selectedId = state.installed[0] || null;
+      renderAll();
+    }
+
+    function applyPreset(name) {
+      const p = PRESETS[name];
+      if (!p) return;
+      state.template = p.template;
+      state.installed = [...p.items];
+      state.selectedId = state.installed[0] || null;
+      document.querySelectorAll(".preset-pill").forEach(b => b.classList.toggle("active", b.dataset.preset === name));
+      document.getElementById("tplSelect").value = state.template;
+      renderAll();
+    }
+
+    function buildYaml() {
+      const slug = state.projectName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "proyek-baru";
+      const lines = [
+        'schema_version: "1.0"',
+        "project:",
+        `  name: "${state.projectName}"`,
+        `  slug: "${slug}"`,
+        "template:",
+        `  ref: "${TEMPLATES[state.template].ref}"`,
+        "objects:"
+      ];
+      if (!state.installed.length) {
+        lines.push("  []");
+      } else {
+        state.installed.forEach(id => {
+          const obj = byId(id);
+          lines.push(`  - ref: "${obj.ref}"`);
+          const pv = state.paramValues[id] || {};
+          const keys = Object.keys(pv);
+          if (keys.length) {
+            lines.push("    params:");
+            keys.forEach(k => lines.push(`      ${k}: ${JSON.stringify(pv[k])}`));
+          }
+        });
+      }
+      lines.push("", "# Perintah CLI ekuivalen:", `radian-kit apply --recipe kit.yaml`);
+      return lines.join("\n");
+    }
+
+    function renderCatalog() {
+      const list = document.getElementById("catalogList");
+      list.innerHTML = "";
+      const q = state.search.toLowerCase();
+      CATALOG.filter(item => {
+        const wsOk = state.wsFilter === "all" || item.ws === state.wsFilter;
+        const qOk = !q || item.title.toLowerCase().includes(q) || item.summary.toLowerCase().includes(q);
+        return wsOk && qOk;
+      }).forEach(item => {
+        const added = state.installed.includes(item.id);
+        const card = document.createElement("div");
+        card.className = "cat-card";
+        card.draggable = !added;
+        card.addEventListener("dragstart", e => {
+          e.dataTransfer.setData("text/plain", item.id);
+        });
+        card.innerHTML = `
+          <div class="cat-top">
+            <span class="cat-name">${item.title}</span>
+            <span class="badge b-${item.ws}">${item.wsLabel}</span>
+          </div>
+          <p class="cat-desc">${item.summary}</p>
+          <div class="cat-foot">
+            <span style="font-size:0.72rem;color:var(--muted)">${item.type === "package" ? "Fitur" : item.type === "ui-copy" ? "Halaman & UI" : "Perintah"}</span>
+            <button class="btn-mini" type="button" ${added ? "disabled" : ""}>${added ? "Terpasang" : "+ Tambah"}</button>
+          </div>
+        `;
+        card.querySelector(".btn-mini").addEventListener("click", () => addObject(item.id));
+        list.appendChild(card);
+      });
+    }
+
+    function renderBoard() {
+      const tpl = TEMPLATES[state.template];
+      document.getElementById("tplTitle").textContent = tpl.title;
+      document.getElementById("tplDesc").textContent = tpl.desc;
+      document.getElementById("boardCount").textContent = `${state.installed.length} objek dipilih`;
+
+      const { missing, conflicts } = checkIssues();
+      const conflictIds = new Set(conflicts.flat().map(x => x.id));
+
+      const alertsArea = document.getElementById("alertsArea");
+      alertsArea.innerHTML = "";
+      conflicts.forEach(([a, b]) => {
+        const div = document.createElement("div");
+        div.className = "alert-banner err";
+        div.innerHTML = `<span><strong>Konflik ditemukan:</strong> "${a.title}" dan "${b.title}" memakai rute login yang sama. Hapus salah satu.</span>`;
+        alertsArea.appendChild(div);
+      });
+      missing.forEach(({ from, req }) => {
+        const div = document.createElement("div");
+        div.className = "alert-banner warn";
+        div.innerHTML = `<span><strong>Komponen pendukung kurang:</strong> "${from.title}" membutuhkan "${req.title}".</span>
+          <button class="btn-mini" type="button">Tambah Otomatis</button>`;
+        div.querySelector("button").addEventListener("click", () => addObject(req.id));
+        alertsArea.appendChild(div);
+      });
+
+      ["package", "ui-copy", "command"].forEach(zoneType => {
+        const container = document.getElementById(`zone-${zoneType}`);
+        container.innerHTML = "";
+        const items = state.installed.map(byId).filter(x => x.type === zoneType);
+        document.getElementById(`cnt-${zoneType}`).textContent = items.length;
+        if (!items.length) {
+          container.innerHTML = `<div class="board-empty">Tarik kartu dari katalog ke sini atau klik + Tambah.</div>`;
+          return;
+        }
+        items.forEach(item => {
+          const el = document.createElement("div");
+          el.className = "b-card" + (state.selectedId === item.id ? " selected" : "") + (conflictIds.has(item.id) ? " conflict" : "");
+          el.innerHTML = `
+            <div class="b-card-head">
+              <span class="b-card-title">${item.title}</span>
+              <button class="b-remove" type="button" aria-label="Hapus ${item.title}">&times;</button>
+            </div>
+            <div class="b-card-meta">
+              <span class="badge b-${item.ws}">${item.wsLabel}</span>
+              <span style="font-size:0.72rem;color:var(--muted)">${conflictIds.has(item.id) ? "Bentrok" : "Cocok"}</span>
+            </div>
+          `;
+          el.addEventListener("click", e => {
+            if (e.target.classList.contains("b-remove")) return;
+            state.selectedId = item.id;
+            renderBoard();
+            renderInspector();
+          });
+          el.querySelector(".b-remove").addEventListener("click", () => removeObject(item.id));
+          container.appendChild(el);
+        });
+      });
+
+      const hasBlocker = missing.length > 0 || conflicts.length > 0;
+      const chip = document.getElementById("healthChip");
+      if (conflicts.length) {
+        chip.textContent = "Ada Konflik";
+        chip.className = "status-chip err";
+      } else if (missing.length) {
+        chip.textContent = "Butuh Pendukung";
+        chip.className = "status-chip warn";
+      } else {
+        chip.textContent = state.appliedOnce ? "Siap Dipakai" : "Siap Dirakit";
+        chip.className = "status-chip";
+      }
+
+      document.getElementById("previewBtn").disabled = hasBlocker;
+      document.getElementById("bottomSummary").innerHTML = hasBlocker
+        ? `<strong>Selesaikan peringatan di atas</strong> sebelum menerapkan perubahan.`
+        : `<strong>${state.installed.length} objek siap dipasang</strong> ke "${state.projectName}" — file utama proyek tetap aman.`;
+    }
+
+    function renderInspector() {
+      const body = document.getElementById("inspectorBody");
+      const item = byId(state.selectedId);
+      if (!item) {
+        body.innerHTML = `<div class="ins-empty">Klik salah satu kartu di papan tengah untuk melihat penjelasan dan mengatur parameternya.</div>`;
+      } else {
+        body.innerHTML = `
+          <div style="margin-bottom:10px;">
+            <span class="badge b-${item.ws}">${item.wsLabel}</span>
+            <h3 style="margin:6px 0 4px;font-size:0.98rem;color:var(--heading)">${item.title}</h3>
+            <p style="margin:0;font-size:0.82rem;color:var(--muted)">${item.summary}</p>
+          </div>
+        `;
+        if (!item.params.length) {
+          body.innerHTML += `<p style="font-size:0.8rem;color:var(--muted)">Objek ini langsung siap pakai tanpa perlu pengaturan tambahan.</p>`;
+        } else {
+          item.params.forEach(p => {
+            const wrap = document.createElement("div");
+            wrap.className = "field";
+            const cur = state.paramValues[item.id][p.key];
+            if (p.type === "bool") {
+              wrap.innerHTML = `<label class="check-row"><input type="checkbox" ${cur ? "checked" : ""}/> ${p.label}</label>`;
+              wrap.querySelector("input").addEventListener("change", e => {
+                state.paramValues[item.id][p.key] = e.target.checked;
+                document.getElementById("yamlPreview").textContent = buildYaml();
+              });
+            } else if (p.type === "select") {
+              wrap.innerHTML = `<label>${p.label}</label><select>${p.options.map(o => `<option value="${o}" ${o === cur ? "selected" : ""}>${o}</option>`).join("")}</select>`;
+              wrap.querySelector("select").addEventListener("change", e => {
+                state.paramValues[item.id][p.key] = e.target.value;
+                document.getElementById("yamlPreview").textContent = buildYaml();
+              });
+            } else {
+              wrap.innerHTML = `<label>${p.label}</label><input type="${p.type}" value="${cur}"/>`;
+              wrap.querySelector("input").addEventListener("input", e => {
+                state.paramValues[item.id][p.key] = p.type === "number" ? Number(e.target.value) : e.target.value;
+                document.getElementById("yamlPreview").textContent = buildYaml();
+              });
+            }
+            body.appendChild(wrap);
+          });
+        }
+      }
+      document.getElementById("yamlPreview").textContent = buildYaml();
+    }
+
+    function openPreviewModal() {
+      const items = state.installed.map(byId);
+      const pkgs = items.filter(x => x.type === "package");
+      const uis = items.filter(x => x.type !== "package");
+      const communityItems = items.filter(x => x.ws === "community");
+
+      document.getElementById("modalStats").innerHTML = `
+        <div class="stat-box"><b>${pkgs.length}</b><span>Fitur Dipasang</span></div>
+        <div class="stat-box"><b>${uis.length}</b><span>UI &amp; Perintah Disalin</span></div>
+        <div class="stat-box"><b>0</b><span>File Utama Diubah</span></div>
+      `;
+
+      const consentArea = document.getElementById("communityConsentArea");
+      const applyBtn = document.getElementById("applyNowBtn");
+      if (communityItems.length) {
+        consentArea.innerHTML = `
+          <div class="alert-banner warn" style="margin-bottom:12px;">
+            <label class="check-row">
+              <input type="checkbox" id="commAgree" />
+              Saya menyetujui pemasangan ${communityItems.length} objek dari workspace Komunitas (mode deklaratif, tanpa skrip shell otomatis).
+            </label>
+          </div>
+        `;
+        applyBtn.disabled = true;
+        document.getElementById("commAgree").addEventListener("change", e => { applyBtn.disabled = !e.target.checked; });
+      } else {
+        consentArea.innerHTML = "";
+        applyBtn.disabled = false;
+      }
+
+      const diffLines = [
+        `+ [Template Utama] ${TEMPLATES[state.template].ref}`,
+        `+ [Managed Registry] config/kit_apps.py -> [${pkgs.map(p => `"${p.wiringApp}"`).join(", ")}]`,
+        `+ [Managed Registry] config/kit_urls.py -> [${pkgs.map(p => `"${p.wiringUrl}"`).join(", ")}]`,
+        ...uis.flatMap(u => (u.files || []).map(f => `+ [Salin UI/File]   ${f} (SHA-256 dicatat di kit.lock.toml)`)),
+        `+ [Audit Trail]     kit.lock.toml + ~/.radian-kit/state.db`
+      ];
+      document.getElementById("diffPreview").textContent = diffLines.join("\n");
+      document.getElementById("previewModal").classList.add("open");
+    }
+
+    function renderAll() {
+      renderCatalog();
+      renderBoard();
+      renderInspector();
+    }
+
+    // Drag & drop zone listeners
+    document.querySelectorAll(".drop-zone").forEach(zone => {
+      zone.addEventListener("dragover", e => { e.preventDefault(); zone.classList.add("drag-over"); });
+      zone.addEventListener("dragleave", () => zone.classList.remove("drag-over"));
+      zone.addEventListener("drop", e => {
+        e.preventDefault();
+        zone.classList.remove("drag-over");
+        const id = e.dataTransfer.getData("text/plain");
+        if (id) addObject(id);
+      });
+    });
+
+    // Event bindings
+    document.getElementById("projectName").addEventListener("input", e => {
+      state.projectName = e.target.value || "Proyek Baru";
+      renderBoard();
+      document.getElementById("yamlPreview").textContent = buildYaml();
+    });
+    document.getElementById("tplSelect").addEventListener("change", e => {
+      state.template = e.target.value;
+      renderBoard();
+      document.getElementById("yamlPreview").textContent = buildYaml();
+    });
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.search = e.target.value;
+      renderCatalog();
+    });
+    document.querySelectorAll(".ws-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        state.wsFilter = tab.dataset.ws;
+        document.querySelectorAll(".ws-tab").forEach(t => t.classList.toggle("active", t === tab));
+        renderCatalog();
+      });
+    });
+    document.querySelectorAll(".preset-pill").forEach(btn => {
+      btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
+    });
+    document.getElementById("previewBtn").addEventListener("click", openPreviewModal);
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("previewModal").classList.remove("open");
+    });
+    document.getElementById("applyNowBtn").addEventListener("click", () => {
+      state.appliedOnce = true;
+      document.getElementById("previewModal").classList.remove("open");
+      renderBoard();
+      showToast("Berhasil! Proyek terpasang & catatan audit tersimpan.");
+    });
+    document.getElementById("verifyBtn").addEventListener("click", () => {
+      const { missing, conflicts } = checkIssues();
+      if (missing.length || conflicts.length) {
+        showToast("Pemeriksaan menemukan isu — cek banner peringatan di papan.");
+      } else {
+        showToast("Proyek sehat! Semua objek cocok & konfigurasi utama aman.");
+      }
+    });
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      document.getElementById("themeBtn").textContent = next === "dark" ? "Mode Terang" : "Mode Gelap";
+    });
+
+    initParams();
+    applyPreset("internal");
+  </script>
+</body>
+</html>

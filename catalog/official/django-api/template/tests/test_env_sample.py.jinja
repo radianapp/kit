@@ -1,0 +1,19 @@
+"""`.env.sample` harus memuat setiap variabel yang dibaca settings (boleh sebagai baris yang dikomentari)."""
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def test_env_sample_lists_every_variable_read_by_settings():
+    sample = set(re.findall(r"^#?\s*([A-Z][A-Z0-9_]*)=", (ROOT / ".env.sample").read_text(encoding="utf-8"), re.M))
+    read = set()
+    for f in (ROOT / "config" / "settings").glob("*.py"):
+        read |= set(re.findall(r'env(?:\.\w+)?\(\s*"([A-Z][A-Z0-9_]*)"', f.read_text(encoding="utf-8")))
+    missing = sorted(read - sample)
+    assert not missing, f"Tambahkan ke .env.sample: {missing}"
+
+
+def test_env_sample_has_no_real_secret():
+    text = (ROOT / ".env.sample").read_text(encoding="utf-8")
+    assert "ganti-dengan" in text  # nilai rahasia hanya placeholder

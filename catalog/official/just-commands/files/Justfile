@@ -1,0 +1,24 @@
+# Perintah kerja harian. Pasang `just` (https://just.systems) lalu jalankan `just --list`.
+set shell := ["bash", "-cu"]
+py := "[[ python_version ]]"
+
+default:
+    @just --list
+
+dev:
+    uv run --python {{py}} python manage.py runserver
+
+test:
+    uv run --python {{py}} pytest
+
+lint:
+    uv run ruff check .
+
+fmt:
+    uv run ruff format .
+
+migrate:
+    uv run --python {{py}} python manage.py migrate
+
+check:
+    uv run --python {{py}} python manage.py check

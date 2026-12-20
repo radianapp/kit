@@ -1,0 +1,21 @@
+# {{ project_name }}
+
+Aplikasi Flutter yang dirakit dengan radian-kit (`kit.yaml`, `kit.lock.toml`), mengikuti konvensi skill
+`stack-flutter`: feature-first, Riverpod, dan GoRouter.
+
+## Mulai
+
+```bash
+flutter create . --platforms=android,ios --project-name {{ project_slug }}   # sekali, membuat folder platform
+flutter pub get
+cp dart_defines.sample.json dart_defines.json                              # nilai asli; tidak di-commit
+flutter run --dart-define-from-file=dart_defines.json
+```
+
+Kualitas: `flutter analyze` dan `flutter test`.
+
+## Menambah komponen
+
+Pasang komponen dengan `radian-kit add`. Rute dan provider didaftarkan otomatis di `lib/kit/kit_routes.dart` dan
+`lib/kit/kit_providers.dart` (jangan disunting manual); keduanya dimuat `lib/core/router/app_router.dart` dan
+`lib/app.dart`, sehingga berkas itu tidak perlu diubah.

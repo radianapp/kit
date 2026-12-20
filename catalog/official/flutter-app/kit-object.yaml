@@ -1,0 +1,26 @@
+schema_version: '1.1'
+namespace: official
+slug: flutter-app
+version: 1.0.0
+type: template
+meta:
+  title: Aplikasi Seluler (Flutter)
+  summary: Aplikasi Flutter feature-first dengan Riverpod, GoRouter, tema bertoken, dan registry wiring terisolasi.
+  category: Template Utama
+  author: Rahadian Hadi
+  license: MIT
+  tags:
+  - flutter
+  - riverpod
+  - gorouter
+  - mobile
+compatibility:
+  stack: flutter
+  runtime:
+    flutter: '>=3.27'
+install:
+  copier_source: ./template
+  hooks_policy: forbidden
+usage:
+  quick_start: Jalankan `flutter create . --platforms=android,ios` sekali, lalu `flutter pub get` dan `flutter run`. Tambah komponen dengan `radian-kit add`.
+  ai_hint: Struktur feature-first (lib/features/<fitur>/{presentation,application,data}); rute dan provider komponen didaftarkan lewat radian-kit di lib/kit/kit_routes.dart dan kit_providers.dart, jangan disunting manual; tidak ada warna/ukuran mentah di widget.

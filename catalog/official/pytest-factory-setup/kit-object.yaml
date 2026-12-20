@@ -1,0 +1,34 @@
+schema_version: '1.1'
+namespace: official
+slug: pytest-factory-setup
+version: 1.0.0
+type: command
+meta:
+  title: Pytest + Factory Setup
+  summary: Fixture pytest (user, auth_client) dan UserFactory dengan factory-boy untuk tes Django.
+  category: Perintah Kerja & DevOps
+  author: Rahadian Hadi
+  license: MIT
+  tags:
+  - pytest
+  - factory-boy
+  - testing
+compatibility:
+  stack: django
+  runtime:
+    python: '>=3.12'
+    django: '>=5.2,<7.0'
+install:
+  dev_packages:
+  - factory-boy>=3.3
+  copy_files:
+  - src: files/tests/factories.py
+    dest: tests/factories.py
+  - src: files/tests/conftest.py
+    dest: tests/conftest.py
+  - src: files/tests/test_factories.py
+    dest: tests/test_factories.py
+  hooks_policy: forbidden
+usage:
+  quick_start: Jalankan `uv run pytest`; pakai fixture `user` dan `auth_client` atau `UserFactory()` di tes baru.
+  ai_hint: Data tes dibuat dengan factory di tests/factories.py dan fixture di tests/conftest.py; jangan membuat objek manual berulang di tiap tes.
